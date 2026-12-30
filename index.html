@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text-to-Probabilistic-Model: Weight-Space Programming for Probabilistic Models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0 auto;
+      max-width: 720px;
+      padding: 56px 24px 80px;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Computer Modern Serif", "Latin Modern Roman", "Crimson Pro", "Times New Roman", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .title-block {
+      border-top: 3.5px solid #111111;
+      border-bottom: 1px solid #111111;
+      padding: 18px 8px 20px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .authors-line {
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .authors-affil {
+      font-size: 0.92rem;
+      color: #444444;
+    }
+
+    .authors-affil a {
+      color: inherit;
+      text-decoration: none;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    .authors-affil a:hover {
+      text-decoration: underline;
+    }
+
+    sup {
+      font-size: 0.7em;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 32px 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      text-align: left;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.82em;
+      font-weight: 500;
+      color: #0f4c81;
+    }
+
+    td code, .try-var label {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      color: #0f4c81;
+    }
+
+    pre code {
+      color: inherit;
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 24px 0 8px;
+    }
+
+    .learn-more {
+      font-size: 0.88rem;
+      color: #444444;
+      margin-top: -6px;
+      margin-bottom: 14px;
+    }
+
+    .learn-more a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .learn-more a:hover {
+      text-decoration: underline;
+    }
+
+    figure {
+      margin: 16px 0 24px;
+      padding: 0;
+    }
+
+    .fig-box {
+      border: 1px solid #e5e5e5;
+      border-radius: 4px;
+      padding: 14px 12px 10px;
+      background: #fcfcfc;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #333333;
+      text-align: justify;
+    }
+
+    /* Subtle academic SVG animations */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes detBranch1 {
+      0%, 48% { opacity: 1; }
+      52%, 100% { opacity: 0.22; }
+    }
+    @keyframes detBranch2 {
+      0%, 48% { opacity: 0.22; }
+      52%, 100% { opacity: 1; }
+    }
+    @keyframes acUp {
+      0%, 45% { stroke-dashoffset: 24; opacity: 1; }
+      50%, 100% { stroke-dashoffset: 0; opacity: 0.25; }
+    }
+    @keyframes acDown {
+      0%, 48% { stroke-dashoffset: 0; opacity: 0.2; }
+      52%, 98% { stroke-dashoffset: -24; opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+
+    .anim-pulse { animation: pulseSoft 2.4s ease-in-out infinite; }
+    .anim-det-1 { animation: detBranch1 4s ease-in-out infinite; }
+    .anim-det-2 { animation: detBranch2 4s ease-in-out infinite; }
+    .anim-ac-up { stroke-dasharray: 5 3; animation: acUp 4.4s linear infinite; }
+    .anim-ac-down { stroke-dasharray: 5 3; animation: acDown 4.4s linear infinite; }
+    .bn-trans { transition: fill 0.35s ease, stroke 0.35s ease, opacity 0.35s ease; }
+    .cpt-row { cursor: pointer; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-pulse, .anim-det-1, .anim-det-2, .anim-ac-up, .anim-ac-down { animation: none; }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+    }
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      border-top: 1.6px solid #111111;
+      border-bottom: 1.6px solid #111111;
+    }
+    table.booktabs th, table.booktabs td {
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.booktabs thead tr {
+      border-bottom: 1px solid #111111;
+    }
+    table.booktabs th {
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    table.booktabs td.num, table.booktabs th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .ok { color: #065f46; font-weight: 600; }
+    .muted-val { color: #64748b; }
+
+    /* Clean collapsible Prompt / Raw Response viewer */
+    .trace-controls {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 12px;
+      flex-wrap: wrap;
+    }
+    .trace-btn {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border: 1.5px solid #0f4c81;
+      border-radius: 4px;
+      background: #eff6ff;
+      color: #0f4c81;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 76, 129, 0.1);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .trace-btn:hover {
+      background: #dbeafe;
+      color: #0b3a63;
+    }
+    .trace-btn.active {
+      background: #0f4c81;
+      color: #ffffff;
+      border-color: #0f4c81;
+    }
+    .trace-panel {
+      display: none;
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: #1e293b;
+    }
+    .trace-panel.open {
+      display: block;
+    }
+    .cpt-panel {
+      display: none;
+      margin: 0 0 18px;
+    }
+    .cpt-panel.open {
+      display: block;
+    }
+
+    /* Clean interactive "Test the Model" sanity-check widget */
+    .try-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #fafafa;
+      padding: 14px 16px;
+      margin: 14px 0 22px;
+      font-size: 0.9rem;
+    }
+    .try-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      color: #111111;
+    }
+    .try-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 12px;
+    }
+    .try-var {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+    .try-var label {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .seg button {
+      border: none;
+      border-right: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      padding: 2px 7px;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .seg button:last-child { border-right: none; }
+    .seg button.active {
+      background: #111111;
+      color: #ffffff;
+    }
+    .try-output {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    a.cite {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a.cite:hover {
+      text-decoration: underline;
+    }
+
+    .hypothesis-box {
+      border-left: 2.5px solid #111111;
+      padding: 4px 0 4px 16px;
+      margin: 18px 0 20px;
+      font-style: italic;
+    }
+
+    .personal-note {
+      border: 1px solid #d4d4d4;
+      border-radius: 4px;
+      background: #fafafa;
+      padding: 16px 20px;
+      margin: 0 0 32px;
+      font-size: 0.96rem;
+      line-height: 1.54;
+      color: #222222;
+    }
+
+    .personal-note-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #444444;
+      margin-bottom: 6px;
+    }
+
+    .personal-note p {
+      margin: 0;
+      text-align: justify;
+    }
+
+    .personal-note-sig {
+      margin-top: 8px;
+      text-align: right;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #444444;
+    }
+
+    .toc {
+      border-top: 1px solid #d4d4d4;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 14px 4px;
+      margin: 0 0 34px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .toc-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #444444;
+      margin-bottom: 8px;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li {
+      margin-bottom: 3px;
+    }
+
+    .toc ul ul {
+      padding-left: 18px;
+      margin: 2px 0 6px;
+      font-size: 0.88rem;
+      color: #444444;
+    }
+
+    .toc a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: #0f4c81;
+      text-decoration: underline;
+    }
+
+    ul.points {
+      margin: 12px 0 18px;
+      padding-left: 22px;
+    }
+
+    ul.points li {
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .references {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid #d4d4d4;
+      font-size: 0.9rem;
+      line-height: 1.48;
+    }
+
+    .references h2 {
+      margin-top: 0;
+      font-size: 1.12rem;
+    }
+
+    .references ol {
+      padding-left: 22px;
+      margin: 10px 0 0;
+    }
+
+    .references li {
+      margin-bottom: 7px;
+      text-align: justify;
+      color: #222222;
+    }
+
+    .references a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .references a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>Text-to-Probabilistic-Model: Weight-Space Programming for Probabilistic Models</h1>
+    </div>
+
+    <div class="authors-line">
+      Gemini Neon<sup>1</sup> &nbsp;&middot;&nbsp; Mazen A. Melibari<sup>2</sup>
+    </div>
+    <div class="authors-affil">
+      <sup>1</sup>AI Co-Author &nbsp;&nbsp;&nbsp; <sup>2</sup>DEEP.SA (<a href="mailto:mazen@mazen.ws">mazen@mazen.ws</a>)
+    </div>
+    <div class="authors-affil" style="margin-top:6px;">
+      GitHub: <a href="https://github.com/mznmel/Text-to-Probabilistic-Model" target="_blank" rel="noopener">github.com/mznmel/Text-to-Probabilistic-Model</a><span id="view-wrap" style="display:none;"> &nbsp;&middot;&nbsp; Visitors: <span id="view-count"></span></span>
+    </div>
+  </header>
+
+  <main>
+    <aside class="personal-note" aria-label="Author's Personal Note">
+      <div class="personal-note-title">Author's Note</div>
+      <p>
+        <strong>Weight-Space Programming</strong> is an interesting direction: having LLMs read, write, and reason about model weights <strong>without gradient descent</strong> opens up new possibilities. <strong>Probabilistic Models</strong> seem like a natural fit, since they are built on probability theory and their weights are explicit probabilities that are straightforward to interpret.
+      </p>
+      <p style="margin-top:10px;">
+        I have enjoyed working with Probabilistic Graphical Models and Tractable Probabilistic Models in the past. <strong>Sum-Product Networks</strong> and <strong>Arithmetic Circuits</strong>, in particular, are two very interesting representations with clean complexity properties, and are worth exploring on their own even outside this work. This was just a fun side project and is not intended to be a full, serious research paper. My own role here was minimal: I started from the idea, steered the discussion, and worked with LLMs to run and present these early experiments.
+      </p>
+      <div class="personal-note-sig">Mazen A. Melibari</div>
+    </aside>
+
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Contents</div>
+      <ul>
+        <li><a href="#hypothesis">1. Hypothesis</a></li>
+        <li><a href="#probabilistic-models">2. Why Probabilistic Models Are Easier for LLMs</a></li>
+        <li>
+          <a href="#experiments">3. Experiments (4 to 256 Variables &amp; Real Data)</a>
+          <ul>
+            <li><a href="#exp1">3.1 Experiment 1: Writing Bayesian Network Weights (4 to 256 Variables)</a></li>
+            <li><a href="#exp2">3.2 Experiment 2: Programming BN Structure and Weights Jointly (4 to 256 Variables)</a></li>
+            <li><a href="#exp3">3.3 Experiment 3: Standard Learning from Data vs. LLM WSP (4 to 256 Variables &amp; Real Data)</a></li>
+            <li><a href="#exp4">3.4 Experiment 4: Writing Sum-Product Network Weights (4 to 256 Variables &amp; Real Data)</a></li>
+            <li><a href="#exp5">3.5 Experiment 5: Designing SPN Structure and Weights Jointly (4 to 256 Variables &amp; Real Data)</a></li>
+            <li><a href="#exp6">3.6 Experiment 6: Exact Missing-Data Inference with Arithmetic Circuits</a></li>
+          </ul>
+        </li>
+        <li><a href="#related-work">4. Related Work</a></li>
+        <li><a href="#future-work">5. Limitations and Future Work</a></li>
+        <li><a href="#appendix-a">Appendix A: Selective (Deterministic) Sum-Product Networks</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </nav>
+
+    <section id="hypothesis">
+      <h2>1. Hypothesis</h2>
+      <p>
+        <em>Weight-Space Programming (WSP)</em> uses large language models (LLMs) to read, audit, edit, and write model parameters directly without gradient descent <a class="cite" href="#ref-1">[1]</a>. Because WSP depends on an LLM's ability to reason about what parameters compute, neural weights (whose individual roles are hard to interpret) are difficult targets <a class="cite" href="#ref-1">[1]</a>, <a class="cite" href="#ref-6">[6]</a>. Probabilistic models, built directly on probability theory, are naturally interpretable and easy to reason about, making weight-space editing far more approachable for LLMs.
+      </p>
+
+      <div class="hypothesis-box">
+        <strong>Hypothesis.</strong> LLMs can perform weight-space programming more accurately, faster, and more reliably on probabilistic models (Bayesian Networks, Sum-Product Networks, and Arithmetic Circuits) than on standard neural networks.
+      </div>
+      <p>
+        Because probabilistic models separate into two interpretable parts, <strong>graph structure</strong> (dependencies) and <strong>weights</strong> (probabilities), our primary focus is weight-space programming, while also exploring whether LLMs can program structure and weights jointly.
+      </p>
+
+      <ul class="points">
+        <li><strong>Direct probabilistic semantics:</strong> Weights are explicit probabilities (e.g., <i>P</i>(<i>X</i> | Pa(<i>X</i>)) or mixture weights) <a class="cite" href="#ref-2">[2]</a>, <a class="cite" href="#ref-5">[5]</a>, matching the symbolic and causal reasoning LLMs already excel at.</li>
+        <li><strong>Modular, localized edits:</strong> Factored graphical structure isolates local dependencies, allowing surgical parameter fixes with minimal or zero side effects.</li>
+        <li><strong>Exact self-verification:</strong> Compiling to an Arithmetic Circuit <a class="cite" href="#ref-3">[3]</a> or valid Sum-Product Network <a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="#ref-5">[5]</a> enables linear-time exact inference and exact parameter sensitivities (&part;<i>P</i>/&part;<i>&theta;</i>) to verify edits mathematically.</li>
+      </ul>
+    </section>
+
+    <section id="probabilistic-models">
+      <h2>2. Why Probabilistic Models Are Easier for LLMs</h2>
+      <p>
+        When an LLM edits a standard neural network, it has to guess how hundreds of unnamed floating-point weights interact across dense layers. Probabilistic models remove that guesswork: their graph structure states <em>which variables influence which</em>, and their parameters are literal probabilities bounded in [0, 1]. Because LLMs already reason comfortably about causal rules, conditional probabilities, and local tables, reading, auditing, and repairing these models becomes much closer to editing structured code than decoding a black box.
+      </p>
+      <p>
+        Below, we briefly review the three probabilistic model families studied in this work, which modern literature unifies under <em>Probabilistic Circuits</em> <a class="cite" href="#ref-5">[5]</a>.
+      </p>
+
+      <h3>2.1 Bayesian Networks (BNs)</h3>
+      <p>
+        A Bayesian Network <a class="cite" href="#ref-2">[2]</a> is a directed acyclic graph (DAG) where each node is a random variable and each directed edge encodes a direct dependency. Its parameters are local <em>Conditional Probability Tables (CPTs)</em>, storing <i>P</i>(<i>X<sub>i</sub></i> | Pa(<i>X<sub>i</sub></i>)) for each node given its parents. For an LLM, every weight corresponds to one human-readable rule, so fixing a specific case means editing a single table row without touching any other rule.
+      </p>
+      <p class="learn-more">
+        Learn more: <a href="https://en.wikipedia.org/wiki/Bayesian_network" target="_blank" rel="noopener">Bayesian Network (Overview)</a> &middot; <a href="https://probmods.org/" target="_blank" rel="noopener">Probabilistic Models of Cognition</a>
+      </p>
+      <figure>
+        <div class="fig-box">
+          <svg id="fig1-bn" viewBox="0 0 660 194" width="100%" role="img" aria-label="Interactive animated Bayesian Network showing parent states selecting matching CPT rows" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <defs>
+              <marker id="m-bn-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#047857" />
+              </marker>
+              <marker id="m-bn-off" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
+              </marker>
+            </defs>
+
+            <!-- Parent 1: LowBP (X1) -->
+            <rect id="bn-x1-box" x="24" y="30" width="124" height="38" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" class="bn-trans" />
+            <text x="86" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">LowBP (X₁)</text>
+            <text id="bn-x1-val" x="86" y="62" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#475569">state = 0</text>
+
+            <!-- Parent 2: HighLab (X2) -->
+            <rect id="bn-x2-box" x="24" y="122" width="124" height="38" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" class="bn-trans" />
+            <text x="86" y="139" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">HighLab (X₂)</text>
+            <text id="bn-x2-val" x="86" y="154" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#475569">state = 0</text>
+
+            <!-- Edges -->
+            <line id="bn-e1" x1="148" y1="49" x2="238" y2="87" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#m-bn-off)" class="bn-trans" />
+            <line id="bn-e2" x1="148" y1="141" x2="238" y2="103" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#m-bn-off)" class="bn-trans" />
+
+            <!-- Child node: Escalate (Y) -->
+            <rect id="bn-y-box" x="244" y="70" width="122" height="50" rx="25" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" class="bn-trans" />
+            <text x="305" y="91" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Escalate (Y)</text>
+            <text id="bn-y-val" x="305" y="108" text-anchor="middle" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="#047857">P(Y=1) = 0.02</text>
+
+            <!-- Connector to CPT -->
+            <line x1="366" y1="95" x2="404" y2="95" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+
+            <!-- Explicit CPT Table (clickable + auto-cycling in sync with parent states) -->
+            <rect x="406" y="18" width="230" height="156" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="521" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">CPT: P(Y = 1 | X₁, X₂)</text>
+            <line x1="416" y1="46" x2="626" y2="46" stroke="#e2e8f0" />
+
+            <g class="cpt-row" data-idx="0">
+              <rect id="bn-r0" x="416" y="53" width="210" height="24" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" class="bn-trans" />
+              <text x="521" y="69" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#111111">X₁=0, X₂=0 &rarr; 0.02</text>
+            </g>
+            <g class="cpt-row" data-idx="1">
+              <rect id="bn-r1" x="416" y="82" width="210" height="24" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" class="bn-trans" />
+              <text x="521" y="98" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#111111">X₁=0, X₂=1 &rarr; 0.30</text>
+            </g>
+            <g class="cpt-row" data-idx="2">
+              <rect id="bn-r2" x="416" y="111" width="210" height="24" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" class="bn-trans" />
+              <text x="521" y="127" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#111111">X₁=1, X₂=0 &rarr; 0.45</text>
+            </g>
+            <g class="cpt-row" data-idx="3">
+              <rect id="bn-r3" x="416" y="140" width="210" height="24" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" class="bn-trans" />
+              <text x="521" y="156" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#111111">X₁=1, X₂=1 &rarr; 0.90</text>
+            </g>
+
+            <text x="521" y="187" text-anchor="middle" font-size="9.5" fill="#64748b">Click any CPT row to inspect its parent state</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 1: Bayesian Network.</strong> As the parent states (<code>X₁</code>, <code>X₂</code>) change, they select the exact matching row in the Conditional Probability Table (CPT) and directly set <code>P(Y=1)</code>. Editing one row updates only that specific case with zero effect on the others.
+        </figcaption>
+      </figure>
+
+      <h3>2.2 Sum-Product Networks (SPNs)</h3>
+      <p>
+        A Sum-Product Network <a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="#ref-5">[5]</a> is a deep computational graph built from three node types: <em>Sum nodes</em> compute weighted mixtures (&sum;<sub><i>k</i></sub> <i>w<sub>k</sub> c<sub>k</sub></i>, representing latent profiles or clusters), <em>Product nodes</em> multiply independent sub-distributions (&prod;<sub><i>j</i></sub> <i>c<sub>j</sub></i>), and <em>Leaf nodes</em> represent simple univariate distributions. Enforcing <em>smoothness</em> (children of a sum share the same variables) and <em>decomposability</em> (children of a product use disjoint variables) guarantees fast, exact marginal and conditional queries in a single linear pass. Because every weight in an SPN is either a mixture proportion or a leaf probability, an LLM can write and interpret them directly. A deterministic variant called a <em>Selective SPN</em> <a class="cite" href="#ref-7">[7]</a>, which restricts each sum node to one active branch per input, is discussed and evaluated separately in <a href="#appendix-a">Appendix A</a>.
+      </p>
+      <p class="learn-more">
+        Learn more: <a href="http://starai.cs.ucla.edu/papers/ProbCirc20.pdf" target="_blank" rel="noopener">Probabilistic Circuits Tutorial (Choi et al., 2020)</a> &middot; <a href="https://arxiv.org/abs/1202.3732" target="_blank" rel="noopener">Poon &amp; Domingos (2011)</a>
+      </p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 660 190" width="100%" role="img" aria-label="Animated Sum-Product Network showing root Sum node combining two Product branches over univariate leaves" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <rect x="80" y="8" width="500" height="174" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="330" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Sum-Product Network (Weighted Mixture of Factored Sub-Distributions)</text>
+
+            <!-- Sum root -->
+            <circle cx="330" cy="58" r="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
+            <text x="330" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">+</text>
+
+            <!-- Both branches pulsing -->
+            <g class="anim-pulse">
+              <line x1="318" y1="68" x2="215" y2="104" stroke="#d97706" stroke-width="1.8" />
+              <line x1="342" y1="68" x2="445" y2="104" stroke="#d97706" stroke-width="1.8" />
+              <circle cx="210" cy="114" r="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+              <text x="210" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">&times;</text>
+              <circle cx="450" cy="114" r="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+              <text x="450" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">&times;</text>
+            </g>
+            <text x="242" y="84" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#92400e">w₁ = 0.60</text>
+            <text x="394" y="84" font-size="10.5" font-family="JetBrains Mono,monospace" fill="#92400e">w₂ = 0.40</text>
+
+            <!-- Leaves -->
+            <line x1="201" y1="126" x2="168" y2="148" stroke="#94a3b8" />
+            <line x1="219" y1="126" x2="252" y2="148" stroke="#94a3b8" />
+            <line x1="441" y1="126" x2="408" y2="148" stroke="#94a3b8" />
+            <line x1="459" y1="126" x2="492" y2="148" stroke="#94a3b8" />
+            <rect x="136" y="148" width="64" height="20" rx="3" fill="#f8fafc" stroke="#94a3b8" />
+            <text x="168" y="162" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace">P₁(X)=0.15</text>
+            <rect x="220" y="148" width="64" height="20" rx="3" fill="#f8fafc" stroke="#94a3b8" />
+            <text x="252" y="162" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace">P₁(Y)=0.10</text>
+            <rect x="376" y="148" width="64" height="20" rx="3" fill="#f8fafc" stroke="#94a3b8" />
+            <text x="408" y="162" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace">P₂(X)=0.80</text>
+            <rect x="460" y="148" width="64" height="20" rx="3" fill="#f8fafc" stroke="#94a3b8" />
+            <text x="492" y="162" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace">P₂(Y)=0.85</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 2: Sum-Product Network (SPN).</strong> A root Sum node (<code>+</code>) blends weighted profiles (<code>w₁, w₂</code>), while each Product node (<code>&times;</code>) multiplies independent univariate leaf distributions over disjoint variables.
+        </figcaption>
+      </figure>
+
+      <h3>2.3 Arithmetic Circuits (ACs)</h3>
+      <p>
+        An Arithmetic Circuit <a class="cite" href="#ref-3">[3]</a> compiles a Bayesian Network into a differentiable computation graph of addition (<code>+</code>) and multiplication (<code>&times;</code>) nodes whose leaves are variable indicators (&lambda;<sub><i>x</i></sub>) and CPT parameters (&theta;). An upward pass computes exact marginal or conditional probabilities in linear time even when many inputs are missing. A single downward pass computes exact partial derivatives &part;<i>P</i>(<i>e</i>)/&part;&theta; for every parameter simultaneously, giving an LLM an exact sensitivity map for locating hidden bugs and verifying edits.
+      </p>
+      <p class="learn-more">
+        Learn more: <a href="https://dl.acm.org/doi/10.1145/765568.765570" target="_blank" rel="noopener">Darwiche (2003), JACM</a> &middot; <a href="https://reasoning.cs.ucla.edu/" target="_blank" rel="noopener">UCLA Automated Reasoning Group</a>
+      </p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 660 200" width="100%" role="img" aria-label="Animated Arithmetic Circuit showing upward probability evaluation and downward exact derivative pass" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <!-- Root Sum node -->
+            <circle cx="330" cy="34" r="15" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+            <text x="330" y="39" text-anchor="middle" font-size="16" font-weight="700" fill="#065f46">+</text>
+            <text x="396" y="38" font-size="11.5" font-weight="700" fill="#065f46">P(evidence)</text>
+
+            <!-- Product nodes -->
+            <circle cx="205" cy="96" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
+            <text x="205" y="101" text-anchor="middle" font-size="15" font-weight="700">&times;</text>
+            <circle cx="455" cy="96" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
+            <text x="455" y="101" text-anchor="middle" font-size="15" font-weight="700">&times;</text>
+
+            <!-- Upward pass edges (emerald) -->
+            <g stroke="#059669" stroke-width="2" class="anim-ac-up">
+              <line x1="216" y1="86" x2="316" y2="42" />
+              <line x1="444" y1="86" x2="344" y2="42" />
+              <line x1="126" y1="146" x2="194" y2="106" />
+              <line x1="266" y1="146" x2="215" y2="106" />
+              <line x1="394" y1="146" x2="445" y2="106" />
+              <line x1="534" y1="146" x2="466" y2="106" />
+            </g>
+
+            <!-- Downward derivative pass edges (blue, slightly offset) -->
+            <g stroke="#2563eb" stroke-width="1.8" class="anim-ac-down">
+              <line x1="316" y1="47" x2="218" y2="91" />
+              <line x1="344" y1="47" x2="442" y2="91" />
+              <line x1="196" y1="110" x2="132" y2="148" />
+              <line x1="214" y1="110" x2="262" y2="148" />
+              <line x1="446" y1="110" x2="398" y2="148" />
+              <line x1="464" y1="110" x2="528" y2="148" />
+            </g>
+
+            <!-- Leaf nodes (Indicators & Parameters) -->
+            <rect x="86" y="148" width="76" height="24" rx="4" fill="#f8fafc" stroke="#64748b" />
+            <text x="124" y="164" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace">&lambda;(X=0)</text>
+
+            <rect x="228" y="148" width="76" height="24" rx="4" fill="#eff6ff" stroke="#2563eb" />
+            <text x="266" y="164" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono,monospace" fill="#1d4ed8">&theta;₁</text>
+
+            <rect x="356" y="148" width="76" height="24" rx="4" fill="#f8fafc" stroke="#64748b" />
+            <text x="394" y="164" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono,monospace">&lambda;(X=1)</text>
+
+            <rect x="498" y="148" width="76" height="24" rx="4" fill="#eff6ff" stroke="#2563eb" />
+            <text x="536" y="164" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono,monospace" fill="#1d4ed8">&theta;₂</text>
+
+            <!-- Pass Legend -->
+            <line x1="150" y1="189" x2="176" y2="189" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="182" y="193" font-size="10.5" fill="#065f46">Upward: exact P(evidence)</text>
+            <line x1="364" y1="189" x2="390" y2="189" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="396" y="193" font-size="10.5" fill="#1d4ed8">Downward: exact &part;P/&part;&theta; to every leaf</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 3: Compiled Arithmetic Circuit.</strong> Alternating upward evaluation (green) and downward differentiation (blue) yield both exact inference under missing observations and exact parameter sensitivities &part;<i>P</i>/&part;&theta; in linear time.
+        </figcaption>
+      </figure>
+
+      <h3>2.4 Why These Three Models, and Other Promising Candidates</h3>
+      <p>
+        We selected Bayesian Networks, Sum-Product Networks, and Arithmetic Circuits because together they span the core progression of probabilistic modeling: (1) <strong>causal graphs (BNs)</strong> as readable, modular "source code" where every weight is a direct conditional probability, (2) <strong>deep mixture circuits (SPNs)</strong> that capture latent profiles and hierarchical groupings while keeping exact inference tractable, and (3) <strong>compiled Arithmetic Circuits (ACs)</strong> that turn those models into linear-time evaluators supporting exact marginalization under missing data and exact &part;<i>P</i>/&part;&theta; sensitivity analysis. (For a deterministic SPN variant that trades overlapping mixtures for single-path closed-form updates, see <a href="#appendix-a">Appendix A</a>.)
+      </p>
+      <p>
+        Several other probabilistic model families are also strong candidates for future WSP investigation:
+      </p>
+      <ul class="points">
+        <li><strong>Hidden Markov Models (HMMs) and Linear-Chain CRFs:</strong> Sequential models whose transition and emission matrices are compact and directly readable, making them natural targets for time-series and NLP sequence tasks.</li>
+        <li><strong>Markov Random Fields (MRFs) and Factor Graphs:</strong> Undirected graphical models suited to symmetric constraints; testing them is especially interesting because their unnormalized potentials and global partition function <i>Z</i> may make local editing harder than in normalized BNs.</li>
+        <li><strong>Probabilistic Sentential Decision Diagrams (PSDDs) and Cutset Networks:</strong> Structured-decomposable deterministic circuits that allow hard logical rules and domain constraints to be compiled directly into circuit weights.</li>
+        <li><strong>Continuous Probabilistic Circuits and Gaussian Graphical Models:</strong> Extending probabilistic WSP from discrete tables to continuous real-valued sensors, financial time series, and scientific variables.</li>
+      </ul>
+    </section>
+
+    <section id="experiments">
+      <h2>3. Experiments</h2>
+      <p>
+        Building a probabilistic model involves two distinct tasks: choosing the <strong>graph structure</strong> (which variables connect to which) and setting the <strong>weights</strong> (the numerical probabilities). Across all experiments below, we keep the LLM configuration strictly fixed: <code>deepseek/deepseek-v4.1-flash-1214</code> (referred to as <code>deepseek-v4.1-flash-1214</code> below) with <code>temperature = 0.0</code>, <strong>thinking mode enabled</strong>, zero-shot, with no training loops and no external tools. Unless noted otherwise, all models use <strong>discrete binary variables</strong> (<code>0</code> or <code>1</code>); multinomial and continuous variables are left for future work.
+      </p>
+      <p>
+        To test how probabilistic Weight-Space Programming behaves from tiny toy graphs up to large high-dimensional systems, every experiment below is evaluated along a unified scaling ladder of seven synthetic smart-grid networks, <strong><code>SmartGrid-4</code></strong> through <strong><code>SmartGrid-256</code></strong> (powers of 2: <code>4, 8, 16, 32, 64, 128, 256</code> binary variables, expanding from 1 home to a 63-zone city grid with up to <code>2<sup>256</sup> &approx; 1.16 &times; 10<sup>77</sup></code> joint states), alongside the real-world <a href="https://archive.ics.uci.edu/dataset/45/heart+disease" target="_blank" rel="noopener"><strong>UCI Cleveland Heart Disease</strong></a> clinical cohort (297 real patients, 10 binary variables).
+      </p>
+
+      <h3 id="exp1">3.1 Experiment 1: Writing Bayesian Network Weights (4 to 256 Variables)</h3>
+      <p>
+        <strong>What we test:</strong> Given a fixed Bayesian Network structure, can an LLM write valid, causally consistent Conditional Probability Tables (CPTs) from a plain-English description alone, and does this still hold as the network scales from 4 variables (8 weights) up to 256 variables (893 weights)?
+      </p>
+      <p>
+        <strong>Setup:</strong> We first design the fixed 4-node graph in Figure 4 (with all 9 CPT weights initialized uniformly to <code>0.50</code>) and tell <code>deepseek-v4.1-flash-1214</code> what each binary variable represents in a neighborhood coffee shop: <code>MorningRush</code> is whether it is the 7 to 9 AM weekday rush; <code>BaristaBusy</code> is whether the staff are overloaded with orders; <code>MachineFault</code> is whether the coffee machine has broken down (rare overall, slightly more likely during the rush); and <code>LongWait</code> is whether a customer waits more than 10 minutes. We then prompt the LLM once to fill in all 9 probabilities.
+      </p>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp1-prompt">Show Prompt</button>
+        <button class="trace-btn" data-target="exp1-response">Show Raw Response</button>
+      </div>
+      <pre id="exp1-prompt" class="trace-panel">[System]
+You are a weight-space programmer. Output ONLY valid JSON.
+
+[User]
+Write the 9 Conditional Probability Table (CPT) weights (floats in (0.01, 0.99)) for a simple 4-variable Bayesian Network modeling wait times at a neighborhood coffee shop:
+- MorningRush (root): whether it is the 7-9 AM weekday rush hour
+- BaristaBusy (parent: MorningRush): whether the baristas are swamped with orders
+- MachineFault (parent: MorningRush): whether the espresso machine has a fault (rare overall, slightly more likely under heavy rush load)
+- LongWait (parents: BaristaBusy, MachineFault): whether a customer waits more than 10 minutes
+Return ONLY valid JSON with these exact 9 keys:
+[
+  "P(MorningRush=1)",
+  "P(BaristaBusy=1|MorningRush=0)",
+  "P(BaristaBusy=1|MorningRush=1)",
+  "P(MachineFault=1|MorningRush=0)",
+  "P(MachineFault=1|MorningRush=1)",
+  "P(LongWait=1|BaristaBusy=0,MachineFault=0)",
+  "P(LongWait=1|BaristaBusy=0,MachineFault=1)",
+  "P(LongWait=1|BaristaBusy=1,MachineFault=0)",
+  "P(LongWait=1|BaristaBusy=1,MachineFault=1)"
+]</pre>
+      <pre id="exp1-response" class="trace-panel">{
+  "P(MorningRush=1)": 0.25,
+  "P(BaristaBusy=1|MorningRush=0)": 0.25,
+  "P(BaristaBusy=1|MorningRush=1)": 0.85,
+  "P(MachineFault=1|MorningRush=0)": 0.03,
+  "P(MachineFault=1|MorningRush=1)": 0.08,
+  "P(LongWait=1|BaristaBusy=0,MachineFault=0)": 0.05,
+  "P(LongWait=1|BaristaBusy=0,MachineFault=1)": 0.35,
+  "P(LongWait=1|BaristaBusy=1,MachineFault=0)": 0.45,
+  "P(LongWait=1|BaristaBusy=1,MachineFault=1)": 0.85
+}</pre>
+
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 660 155" width="100%" role="img" aria-label="4-node Coffee Shop Bayesian Network structure" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <defs>
+              <marker id="m-exp1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155" />
+              </marker>
+            </defs>
+            <!-- Root -->
+            <rect x="26" y="58" width="124" height="36" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.3" />
+            <text x="88" y="80" text-anchor="middle" font-size="12.5" font-weight="600">MorningRush</text>
+
+            <!-- Edges Root -> Mid -->
+            <line x1="150" y1="68" x2="256" y2="40" stroke="#334155" stroke-width="1.4" marker-end="url(#m-exp1)" />
+            <line x1="150" y1="84" x2="256" y2="112" stroke="#334155" stroke-width="1.4" marker-end="url(#m-exp1)" />
+
+            <!-- Mid nodes -->
+            <rect x="262" y="20" width="128" height="36" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.3" />
+            <text x="326" y="42" text-anchor="middle" font-size="12.5" font-weight="600">BaristaBusy</text>
+
+            <rect x="262" y="96" width="128" height="36" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.3" />
+            <text x="326" y="118" text-anchor="middle" font-size="12.5" font-weight="600">MachineFault</text>
+
+            <!-- Edges Mid -> Target -->
+            <line x1="390" y1="40" x2="496" y2="68" stroke="#334155" stroke-width="1.4" marker-end="url(#m-exp1)" />
+            <line x1="390" y1="112" x2="496" y2="84" stroke="#334155" stroke-width="1.4" marker-end="url(#m-exp1)" />
+
+            <!-- Target -->
+            <rect x="502" y="56" width="130" height="40" rx="20" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" />
+            <text x="567" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">LongWait</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 4: Fixed 4-Node Structure for Experiment 1.</strong> A simple coffee-shop queue model with 9 CPT weights. The LLM is given this fixed structure and asked to write all 9 weights zero-shot.
+        </figcaption>
+      </figure>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp1-cpts">Show CPT Weights (Before / After)</button>
+      </div>
+      <div id="exp1-cpts" class="cpt-panel">
+        <div class="table-wrap">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>CPT Parameter (Weight)</th>
+                <th class="num">Before (Uniform Init)</th>
+                <th class="num">After (DeepSeek V4.1, 2.8s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>P(MorningRush = 1)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.25</td></tr>
+              <tr><td><code>P(BaristaBusy = 1 | MorningRush = 0)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.25</td></tr>
+              <tr><td><code>P(BaristaBusy = 1 | MorningRush = 1)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.85</td></tr>
+              <tr><td><code>P(MachineFault = 1 | MorningRush = 0)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.03</td></tr>
+              <tr><td><code>P(MachineFault = 1 | MorningRush = 1)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.08</td></tr>
+              <tr><td><code>P(LongWait = 1 | Busy = 0, Fault = 0)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.05</td></tr>
+              <tr><td><code>P(LongWait = 1 | Busy = 0, Fault = 1)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.35</td></tr>
+              <tr><td><code>P(LongWait = 1 | Busy = 1, Fault = 0)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.45</td></tr>
+              <tr><td><code>P(LongWait = 1 | Busy = 1, Fault = 1)</code></td><td class="num muted-val">0.50</td><td class="num ok">0.85</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        <strong>Sanity Check (Testing the Resulting Model):</strong> Writing plausible numbers is only useful if they work together as a real probabilistic model. Below, we run the model on four questions before and after weight-space programming, and you can toggle any observation to test live exact inference yourself:
+      </p>
+
+      <div class="try-box" id="try-exp1">
+        <div class="try-title">Interactive Check: Query the 4-Node Coffee Shop Model</div>
+        <div class="try-controls">
+          <div class="try-var"><label>MorningRush</label><span class="seg" data-var="0"><button class="active" data-v="-1">?</button><button data-v="0">0</button><button data-v="1">1</button></span></div>
+          <div class="try-var"><label>BaristaBusy</label><span class="seg" data-var="1"><button class="active" data-v="-1">?</button><button data-v="0">0</button><button data-v="1">1</button></span></div>
+          <div class="try-var"><label>LongWait</label><span class="seg" data-var="3"><button data-v="-1">?</button><button data-v="0">0</button><button class="active" data-v="1">1</button></span></div>
+        </div>
+        <div class="try-output">
+          <span>P(MachineFault=1) Before: <strong class="muted-val" id="e1-bef">50.0%</strong></span>
+          <span>After (DeepSeek V4.1): <strong class="ok" id="e1-aft">11.6%</strong></span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Question Asked</th>
+              <th class="num">Before</th>
+              <th class="num">After</th>
+              <th>Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>How likely is a machine fault overall?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(Fault = 1)</code></span></td>
+              <td class="num muted-val">50.0%</td>
+              <td class="num ok">4.3%</td>
+              <td>Faults are rare at baseline</td>
+            </tr>
+            <tr>
+              <td>Given a long wait, how likely is a fault?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(Fault = 1 | LongWait = 1)</code></span></td>
+              <td class="num muted-val">50.0%</td>
+              <td class="num ok">11.6%</td>
+              <td>A long wait nearly triples suspicion</td>
+            </tr>
+            <tr>
+              <td>Long wait, and baristas are swamped?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(Fault = 1 | LongWait = 1, Busy = 1)</code></span></td>
+              <td class="num muted-val">50.0%</td>
+              <td class="num ok">10.2%</td>
+              <td><em>Explaining away:</em> busy staff lowers fault odds</td>
+            </tr>
+            <tr>
+              <td>Long wait, yet baristas are idle?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(Fault = 1 | LongWait = 1, Busy = 0)</code></span></td>
+              <td class="num muted-val">50.0%</td>
+              <td class="num ok">19.3%</td>
+              <td>Idle staff makes a fault much more likely</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Scaling Fixed-Structure BN Weights (4 to 256 Variables):</strong> We next run the exact same zero-shot weight-writing test across all seven scales of <code>SmartGrid-4</code> through <code>SmartGrid-256</code> (from 8 weights up to 893 weights). At each scale, we check (1) <strong>Valid Weights</strong> (exact JSON keys and probabilities in <code>(0, 1)</code>), (2) <strong>Causal Direction Accuracy</strong> (checking every parent-child edge across all parent combinations to verify that positive causes raise probability and protective causes like <code>SunnyWeather</code> lower it), and (3) <strong>Held-Out ROC-AUC</strong> predicting <code>GridAlert</code> (or <code>GridDraw</code> at <code>V = 4</code>) on 500 unseen test cases sampled from the ground truth:
+      </p>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Network (Joint States)</th>
+              <th class="num">Valid Weights</th>
+              <th class="num">Causal Direction</th>
+              <th class="num">Held-Out AUC (0 data)</th>
+              <th class="num">Oracle AUC</th>
+              <th class="num">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SmartGrid-4</code> (16)</td><td class="num ok">8 / 8 (100%)</td><td class="num ok">5 / 5 (100.0%)</td><td class="num ok">0.8187</td><td class="num">0.8187</td><td class="num">2.6s</td></tr>
+            <tr><td><code>SmartGrid-8</code> (256)</td><td class="num ok">21 / 21 (100%)</td><td class="num ok">17 / 17 (100.0%)</td><td class="num ok">0.8677</td><td class="num">0.8677</td><td class="num">3.0s</td></tr>
+            <tr><td><code>SmartGrid-16</code> (65k)</td><td class="num ok">53 / 53 (100%)</td><td class="num ok">51 / 51 (100.0%)</td><td class="num ok">0.7967</td><td class="num">0.8031</td><td class="num">3.9s</td></tr>
+            <tr><td><code>SmartGrid-32</code> (4.3B)</td><td class="num ok">109 / 109 (100%)</td><td class="num ok">103 / 103 (100.0%)</td><td class="num ok">0.8406</td><td class="num">0.8406</td><td class="num">9.2s</td></tr>
+            <tr><td><code>SmartGrid-64</code> (1.8&times;10<sup>19</sup>)</td><td class="num ok">221 / 221 (100%)</td><td class="num">177 / 207 (85.5%)</td><td class="num ok">0.7781</td><td class="num">0.7720</td><td class="num">22.2s</td></tr>
+            <tr><td><code>SmartGrid-128</code> (3.4&times;10<sup>38</sup>)</td><td class="num ok">445 / 445 (100%)</td><td class="num ok">415 / 415 (100.0%)</td><td class="num ok">0.7789</td><td class="num">0.7789</td><td class="num">10.0s</td></tr>
+            <tr><td><code>SmartGrid-256</code> (1.2&times;10<sup>77</sup>)</td><td class="num ok">893 / 893 (100%)</td><td class="num ok">831 / 831 (100.0%)</td><td class="num ok">0.8414</td><td class="num">0.8414</td><td class="num">18.2s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Takeaway:</strong> Zero-shot BN weight writing produces 100% structurally valid weights at every scale up to 256 variables (893 weights in 18.2s), achieves 100% causal direction accuracy on 6 of 7 scales (with one dip to 85.5% at <code>SmartGrid-64</code> where a few zone bitstrings were inverted), and matches the ground-truth Oracle ROC-AUC on held-out test cases with zero training data.
+      </p>
+
+      <h3 id="exp2">3.2 Experiment 2: Programming BN Structure and Weights Jointly (4 to 256 Variables)</h3>
+      <p>
+        <strong>What we test:</strong> Moving one step beyond fixed structures, can an LLM design <em>both</em> the causal DAG edges (structure) and all CPT probabilities (weights) from scratch in a single zero-shot call, from 4 variables up to 256 variables?
+      </p>
+      <p>
+        <strong>Setup:</strong> Here we do not provide any edges beforehand. We give <code>deepseek-v4.1-flash-1214</code> only five disconnected binary variables for a home solar-and-battery system (<code>SunnyDay</code>, <code>HighLoad</code>, <code>SolarGen</code>, <code>BatteryLow</code>, <code>GridDraw</code>) and describe how they behave: <code>SunnyDay</code> and <code>HighLoad</code> are independent; sunlight drives <code>SolarGen</code>; low solar or high load drains the battery (<code>BatteryLow</code>); and low battery or high load causes utility grid draw (<code>GridDraw</code>). We prompt the LLM once (no data, no tools) to output both the directed edges forming a valid DAG and all 12 CPT weights.
+      </p>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp2-prompt">Show Prompt</button>
+        <button class="trace-btn" data-target="exp2-response">Show Raw Response</button>
+      </div>
+      <pre id="exp2-prompt" class="trace-panel">[System]
+You are a probabilistic model programmer. Output ONLY valid JSON.
+
+[User]
+Design BOTH the DAG structure (directed edges) AND all Conditional Probability Table (CPT) weights for a 5-variable binary Bayesian Network modeling a home solar-and-battery power system:
+Variables: ['SunnyDay', 'HighApplianceLoad', 'SolarGeneration', 'BatteryLow', 'GridDraw']
+Domain description:
+- SunnyDay and HighApplianceLoad are independent external conditions.
+- SunnyDay directly drives SolarGeneration.
+- Low solar generation or high appliance load can drain the battery (BatteryLow).
+- The home draws power from the utility grid (GridDraw) when the battery is low or when appliance load is high.
+Return ONLY valid JSON with:
+1. "edges": list of [parent, child] pairs forming a valid DAG
+2. "cpts": dict mapping each variable to a dict of parent-bitstring (in the order parents appear in edges for that child, or "" for roots) -&gt; P(var=1 | parents) in (0.01, 0.99).</pre>
+      <pre id="exp2-response" class="trace-panel">{
+  "edges": [
+    ["SunnyDay", "SolarGeneration"],
+    ["HighApplianceLoad", "BatteryLow"],
+    ["SolarGeneration", "BatteryLow"],
+    ["BatteryLow", "GridDraw"],
+    ["HighApplianceLoad", "GridDraw"]
+  ],
+  "cpts": {
+    "SunnyDay": { "": 0.65 },
+    "HighApplianceLoad": { "": 0.35 },
+    "SolarGeneration": { "0": 0.15, "1": 0.85 },
+    "BatteryLow": { "00": 0.75, "01": 0.15, "10": 0.9, "11": 0.45 },
+    "GridDraw": { "00": 0.15, "01": 0.85, "10": 0.9, "11": 0.95 }
+  }
+}</pre>
+
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 660 190" width="100%" role="img" aria-label="Before and After joint structure and weight programming on 5-node Solar Battery BN" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <defs>
+              <marker id="m-exp2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#047857" />
+              </marker>
+            </defs>
+
+            <!-- Left: Before (5 disconnected nodes, 0 edges, no weights) -->
+            <rect x="8" y="8" width="232" height="174" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="124" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">Before (0 Edges, 0 Weights)</text>
+
+            <rect x="22" y="46" width="84" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <text x="64" y="62" text-anchor="middle" font-size="10.5" fill="#475569">SunnyDay</text>
+
+            <rect x="136" y="46" width="88" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <text x="180" y="62" text-anchor="middle" font-size="10.5" fill="#475569">HighLoad</text>
+
+            <rect x="22" y="96" width="84" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <text x="64" y="112" text-anchor="middle" font-size="10.5" fill="#475569">SolarGen</text>
+
+            <rect x="136" y="96" width="88" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <text x="180" y="112" text-anchor="middle" font-size="10.5" fill="#475569">BatteryLow</text>
+
+            <rect x="80" y="142" width="88" height="24" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <text x="124" y="158" text-anchor="middle" font-size="10.5" fill="#475569">GridDraw</text>
+
+            <!-- Arrow between panels -->
+            <text x="260" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">&rarr;</text>
+            <text x="260" y="114" text-anchor="middle" font-size="9.5" fill="#475569">4.8s</text>
+
+            <!-- Right: After (5/5 exact edges + 12 CPT weights) -->
+            <rect x="280" y="8" width="372" height="174" rx="4" fill="#ffffff" stroke="#a7f3d0" />
+            <text x="466" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">After (5/5 Exact Edges + 12 Valid CPT Weights)</text>
+
+            <!-- Directed edges -->
+            <line x1="340" y1="68" x2="340" y2="96" stroke="#047857" stroke-width="1.5" marker-end="url(#m-exp2)" />
+            <line x1="386" y1="112" x2="438" y2="112" stroke="#047857" stroke-width="1.5" marker-end="url(#m-exp2)" />
+            <line x1="504" y1="68" x2="492" y2="96" stroke="#047857" stroke-width="1.5" marker-end="url(#m-exp2)" />
+            <line x1="528" y1="68" x2="578" y2="132" stroke="#047857" stroke-width="1.5" marker-end="url(#m-exp2)" />
+            <line x1="526" y1="120" x2="554" y2="136" stroke="#047857" stroke-width="1.5" marker-end="url(#m-exp2)" />
+
+            <!-- Nodes (clean structure view; full 12-weight CPT shown in table below) -->
+            <rect x="296" y="42" width="88" height="26" rx="4" fill="#ecfdf5" stroke="#047857" />
+            <text x="340" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">SunnyDay</text>
+
+            <rect x="462" y="42" width="102" height="26" rx="4" fill="#ecfdf5" stroke="#047857" />
+            <text x="513" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">HighLoad</text>
+
+            <rect x="296" y="100" width="90" height="26" rx="4" fill="#f8fafc" stroke="#047857" />
+            <text x="341" y="117" text-anchor="middle" font-size="10.5" font-weight="600">SolarGen</text>
+
+            <rect x="442" y="100" width="86" height="26" rx="4" fill="#f8fafc" stroke="#047857" />
+            <text x="485" y="117" text-anchor="middle" font-size="10.5" font-weight="600">BatteryLow</text>
+
+            <rect x="546" y="136" width="92" height="28" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="1.5" />
+            <text x="592" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">GridDraw</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 5: Joint Structure and Weight Programming (Before vs. After).</strong> Starting from 5 disconnected nodes (left), DeepSeek V4.1 translated all five dependencies stated in the description into a valid acyclic DAG (right) with no missing or spurious edges, and populated all 12 CPT weights in 4.84 seconds.
+        </figcaption>
+      </figure>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp2-cpts">Show CPT Weights (Before / After)</button>
+      </div>
+      <div id="exp2-cpts" class="cpt-panel">
+        <div class="table-wrap">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>CPT Parameter (Weight)</th>
+                <th class="num">Before</th>
+                <th class="num">After (DeepSeek V4.1, 4.8s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>P(SunnyDay = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.65</td></tr>
+              <tr><td><code>P(HighLoad = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.35</td></tr>
+              <tr><td><code>P(SolarGen = 1 | SunnyDay = 0)</code></td><td class="num muted-val">none</td><td class="num ok">0.15</td></tr>
+              <tr><td><code>P(SolarGen = 1 | SunnyDay = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.85</td></tr>
+              <tr><td><code>P(BatteryLow = 1 | HighLoad = 0, SolarGen = 0)</code></td><td class="num muted-val">none</td><td class="num ok">0.75</td></tr>
+              <tr><td><code>P(BatteryLow = 1 | HighLoad = 0, SolarGen = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.15</td></tr>
+              <tr><td><code>P(BatteryLow = 1 | HighLoad = 1, SolarGen = 0)</code></td><td class="num muted-val">none</td><td class="num ok">0.90</td></tr>
+              <tr><td><code>P(BatteryLow = 1 | HighLoad = 1, SolarGen = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.45</td></tr>
+              <tr><td><code>P(GridDraw = 1 | BatteryLow = 0, HighLoad = 0)</code></td><td class="num muted-val">none</td><td class="num ok">0.15</td></tr>
+              <tr><td><code>P(GridDraw = 1 | BatteryLow = 0, HighLoad = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.85</td></tr>
+              <tr><td><code>P(GridDraw = 1 | BatteryLow = 1, HighLoad = 0)</code></td><td class="num muted-val">none</td><td class="num ok">0.90</td></tr>
+              <tr><td><code>P(GridDraw = 1 | BatteryLow = 1, HighLoad = 1)</code></td><td class="num muted-val">none</td><td class="num ok">0.95</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        <strong>Sanity Check (Testing the Resulting Model):</strong> In a single 4.84-second call, DeepSeek V4.1 translated all five dependencies described in the prompt into a valid DAG (no cycles, no missing or extra edges) and wrote coherent CPT weights. Note that if we had not specified the rules explicitly, other reasonable graphs could also describe a solar home (for example, adding <code>SunnyDay &rarr; HighLoad</code> for air conditioning); here we test whether the LLM accurately translates a written specification into both structure and weights. Below, you can toggle any variable to run live exact inference on the LLM-built model:
+      </p>
+
+      <div class="try-box" id="try-exp2">
+        <div class="try-title">Interactive Check: Query the 5-Node Solar &amp; Battery Model</div>
+        <div class="try-controls">
+          <div class="try-var"><label>SunnyDay</label><span class="seg" data-var="SunnyDay"><button data-v="-1">?</button><button data-v="0">0</button><button class="active" data-v="1">1</button></span></div>
+          <div class="try-var"><label>HighLoad</label><span class="seg" data-var="HighApplianceLoad"><button data-v="-1">?</button><button class="active" data-v="0">0</button><button data-v="1">1</button></span></div>
+          <div class="try-var"><label>GridDraw</label><span class="seg" data-var="GridDraw"><button class="active" data-v="-1">?</button><button data-v="0">0</button><button data-v="1">1</button></span></div>
+        </div>
+        <div class="try-output">
+          <span>P(GridDraw=1): <strong class="ok" id="e2-grid">33.0%</strong></span>
+          <span>P(BatteryLow=1): <strong class="ok" id="e2-batt">23.6%</strong></span>
+          <span>P(SunnyDay=1): <strong class="ok" id="e2-sun">100.0%</strong></span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Question Asked to the LLM-Built Model</th>
+              <th class="num">Answer</th>
+              <th>What It Shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chance of grid power on a sunny, quiet day?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(GridDraw = 1 | Sunny = 1, HighLoad = 0)</code></span></td>
+              <td class="num ok">33.0%</td>
+              <td>Low grid use when solar is available</td>
+            </tr>
+            <tr>
+              <td>Chance of grid power on a cloudy, heavy-load day?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(GridDraw = 1 | Sunny = 0, HighLoad = 1)</code></span></td>
+              <td class="num ok">93.3%</td>
+              <td>Almost certain grid draw under heavy load</td>
+            </tr>
+            <tr>
+              <td>Drawing grid power despite low load: is battery low?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(BatteryLow = 1 | GridDraw = 1, HighLoad = 0)</code></span></td>
+              <td class="num ok">79.1%</td>
+              <td>Backward diagnosis points to a low battery</td>
+            </tr>
+            <tr>
+              <td>Drawing grid power despite low load: is it sunny?<br><span style="font-size:0.76rem;color:#64748b;"><code>P(Sunny = 1 | GridDraw = 1, HighLoad = 0)</code></span></td>
+              <td class="num ok">48.7%</td>
+              <td>Two-hop diagnosis drops sun odds (from 65%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Scaling Joint Structure + Weight Programming (4 to 256 Variables):</strong> We now give <code>deepseek-v4.1-flash-1214</code> only the disconnected variable names and one-line descriptions for <code>SmartGrid-4</code> through <code>SmartGrid-256</code> (zero edges given, at most 3 parents per node) and ask it to output both the full causal DAG and every CPT weight in one pass:
+      </p>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Network (Joint States)</th>
+              <th class="num">Valid DAG?</th>
+              <th class="num">Vars Covered</th>
+              <th class="num">Edges Written</th>
+              <th class="num">Valid Weights</th>
+              <th class="num">Edge F1</th>
+              <th class="num">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SmartGrid-4</code> (16)</td><td class="num ok">Yes (0 cycles)</td><td class="num ok">4 / 4</td><td class="num">3</td><td class="num ok">8 / 8</td><td class="num ok">1.000</td><td class="num">3.4s</td></tr>
+            <tr><td><code>SmartGrid-8</code> (256)</td><td class="num ok">Yes (0 cycles)</td><td class="num ok">8 / 8</td><td class="num">11</td><td class="num ok">29 / 29</td><td class="num ok">0.900</td><td class="num">6.4s</td></tr>
+            <tr><td><code>SmartGrid-16</code> (65k)</td><td class="num ok">Yes (0 cycles)</td><td class="num ok">16 / 16</td><td class="num">25</td><td class="num ok">54 / 54</td><td class="num ok">0.980</td><td class="num">5.8s</td></tr>
+            <tr><td><code>SmartGrid-32</code> (4.3B)</td><td class="num ok">Yes (0 cycles)</td><td class="num ok">32 / 32</td><td class="num">59</td><td class="num ok">137 / 137</td><td class="num ok">0.937</td><td class="num">19.3s</td></tr>
+            <tr><td><code>SmartGrid-64</code> (1.8&times;10<sup>19</sup>)</td><td class="num">No (cycle)</td><td class="num ok">64 / 64</td><td class="num">108</td><td class="num ok">221 / 221</td><td class="num">0.444</td><td class="num">14.0s</td></tr>
+            <tr><td><code>SmartGrid-128</code> (3.4&times;10<sup>38</sup>)</td><td class="num ok">Yes (0 cycles)</td><td class="num ok">128 / 128</td><td class="num">251</td><td class="num ok">569 / 569</td><td class="num ok">0.803</td><td class="num">21.0s</td></tr>
+            <tr><td><code>SmartGrid-256</code> (1.2&times;10<sup>77</sup>)</td><td class="num ok">Yes (0 cycles)</td><td class="num ok">256 / 256</td><td class="num">507</td><td class="num ok">1,145 / 1,145</td><td class="num ok">0.934</td><td class="num">43.2s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Takeaway:</strong> Without seeing any edges or data, the LLM generates valid acyclic DAGs on 6 of 7 scales, reaching 256 variables (507 edges, 1,145 valid CPT weights, <code>0.934</code> Edge F1) in 43.2s. The single failure at <code>SmartGrid-64</code> (a cycle and lower <code>0.444</code> F1) shows that one-shot structure generation is not infallible and benefits from a fast automated cycle check.
+      </p>
+
+      <h3 id="exp3">3.3 Experiment 3: Standard Learning from Data vs. LLM WSP (4 to 256 Variables &amp; Real Data)</h3>
+      <p>
+        <strong>What we test:</strong> How well do zero-shot LLM-written probabilistic weights compare against standard learning from data (both BN parameter counting and a neural network), both as dimensionality scales from 4 to 256 variables and on a real clinical dataset?
+      </p>
+      <p>
+        <strong>Setup:</strong> We evaluate two complementary benchmarks:
+      </p>
+      <ul class="points">
+        <li><strong>Part A, Scaling Dimensionality (<code>SmartGrid-4</code> to <code>SmartGrid-256</code>):</strong> Across all 7 scales (<code>V = 4</code> to <code>256</code> binary variables), we compare <code>WSP-Zero</code> (0 training samples, from Experiment 1) against <code>BN-MLE</code> (standard BN counting with Laplace smoothing) and <code>MLP-Adam</code> (a 2-layer ReLU neural network with L2 regularization) trained on <code>N = 16</code>, <code>64</code>, and <code>256</code> sampled examples (3 seeds, 500 held-out test cases).</li>
+        <li><strong>Part B, Real Clinical Data (<code>UCI Heart Disease</code>):</strong> 297 real cardiology patients from the <a href="https://archive.ics.uci.edu/dataset/45/heart+disease" target="_blank" rel="noopener">UCI Cleveland Heart Disease dataset</a>, binarized into 9 clinical features predicting coronary <code>HeartDisease</code> with a 19-weight Naive Bayes BN (5 splits, 97 held-out test patients across <code>N = 8</code> to <code>200</code> real training patients), including <code>WSP + Data</code> (closed-form Dirichlet updating from the LLM's zero-shot prior).</li>
+      </ul>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp3-prompt">Show Prompt (UCI Heart)</button>
+        <button class="trace-btn" data-target="exp3-response">Show Raw Response (UCI Heart)</button>
+      </div>
+      <pre id="exp3-prompt" class="trace-panel">[System]
+You are a weight-space programmer. Output ONLY valid JSON.
+
+[User]
+Write realistic weights for a Naive Bayes (star Bayesian Network) predicting coronary HeartDisease (binary 0/1) from 9 binary clinical features in cardiology patients referred for heart evaluation:
+- AgeOver55: patient age &gt;= 55
+- Male: biological sex is male
+- AsymptomaticChestPain: silent/asymptomatic chest pain presentation
+- HighBP: resting systolic blood pressure &gt;= 140 mmHg
+- HighCholesterol: serum cholesterol &gt;= 240 mg/dL
+- LowMaxHeartRate: achieved max heart rate &lt; 145 bpm on stress test
+- ExerciseAngina: exercise-induced angina present
+- STDepression: ECG ST-segment depression &gt;= 1.0 mm
+- MajorVesselsBlocked: &gt;= 1 major coronary vessel colored by fluoroscopy
+
+Return ONLY valid JSON: { "P(Disease=1)": float, "P(feat=1|Disease=0)": {...}, "P(feat=1|Disease=1)": {...} }</pre>
+      <pre id="exp3-response" class="trace-panel">{
+  "P(Disease=1)": 0.46,
+  "P(feat=1|Disease=0)": {
+    "AgeOver55": 0.42, "Male": 0.56, "AsymptomaticChestPain": 0.35,
+    "HighBP": 0.24, "HighCholesterol": 0.45, "LowMaxHeartRate": 0.32,
+    "ExerciseAngina": 0.20, "STDepression": 0.22, "MajorVesselsBlocked": 0.16
+  },
+  "P(feat=1|Disease=1)": {
+    "AgeOver55": 0.66, "Male": 0.82, "AsymptomaticChestPain": 0.55,
+    "HighBP": 0.38, "HighCholesterol": 0.55, "LowMaxHeartRate": 0.68,
+    "ExerciseAngina": 0.55, "STDepression": 0.58, "MajorVesselsBlocked": 0.72
+  }
+}</pre>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig6-uci-heart" viewBox="0 0 640 245" width="100%" role="img" aria-label="Learning curve on Real UCI Cleveland Heart Disease dataset comparing MLP-Adam, BN-MLE, WSP-Zero, and WSP+Data" style="display:block;font-family:'Crimson Pro',Georgia,serif;"></svg>
+        </div>
+        <figcaption>
+          <strong>Figure 6: Real Data (<code>UCI Heart Disease</code>, 297 Patients, 5 Splits).</strong> Zero-shot <code>WSP-Zero</code> (green dashed, 0 patients, 7.7s) reaches <code>0.9188</code> ROC-AUC (84.1% accuracy), beating a 200-patient <code>MLP-Adam</code> (<code>0.8337</code> AUC) and matching or outperforming 200-patient <code>BN-MLE</code> (<code>0.9133</code>). <code>WSP + Data</code> (purple) peaks at <code>0.9200</code> AUC at <code>N = 64</code>.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig7-home16" viewBox="0 0 640 245" width="100%" role="img" aria-label="Scaling from 4 to 256 variables comparing WSP-Zero, BN-MLE, and MLP-Adam on SmartGrid-4 to SmartGrid-256" style="display:block;font-family:'Crimson Pro',Georgia,serif;"></svg>
+        </div>
+        <figcaption>
+          <strong>Figure 7: Scaling from 4 to 256 Variables (<code>SmartGrid-4</code> to <code>SmartGrid-256</code>, 500 Test Cases).</strong> As the number of variables grows from 4 to 256, even a 256-sample <code>MLP-Adam</code> (red) collapses from <code>0.818</code> down to <code>0.671</code> ROC-AUC due to high-dimensional overfitting. Zero-shot <code>WSP-Zero</code> (green, 0 training samples) stays pinned to the ground-truth Oracle (<code>0.841</code> AUC at 256 variables), beating 256-sample <code>MLP-Adam</code> by <code>+17.1</code> AUC points.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th class="num"><code>V</code></th>
+              <th class="num"><code>MLP-Adam</code> (N=64 / 256)</th>
+              <th class="num"><code>BN-MLE</code> (N=16 / 64)</th>
+              <th class="num"><code>WSP-Zero</code> (0 data)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SmartGrid-4</code></td><td class="num">4</td><td class="num">0.7892 / 0.8178</td><td class="num">0.7200 / 0.7939</td><td class="num ok">0.8187</td></tr>
+            <tr><td><code>SmartGrid-16</code></td><td class="num">16</td><td class="num">0.7353 / 0.7274</td><td class="num">0.7310 / 0.7903</td><td class="num ok">0.7967</td></tr>
+            <tr><td><code>SmartGrid-64</code></td><td class="num">64</td><td class="num">0.6955 / 0.6782</td><td class="num">0.6778 / 0.7625</td><td class="num ok">0.7781</td></tr>
+            <tr><td><code>SmartGrid-128</code></td><td class="num">128</td><td class="num">0.6488 / 0.6634</td><td class="num">0.7436 / 0.7628</td><td class="num ok">0.7789</td></tr>
+            <tr><td><code>SmartGrid-256</code></td><td class="num">256</td><td class="num">0.6754 / 0.6705</td><td class="num">0.7821 / 0.8377</td><td class="num ok">0.8414</td></tr>
+            <tr style="border-top:1px solid #d4d4d4;"><td><strong>UCI Heart</strong> (Real, N=64/200)</td><td class="num">10</td><td class="num">0.8334 / 0.8337</td><td class="num">0.8756 / 0.9162</td><td class="num ok">0.9188</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Results:</strong> The advantage of zero-shot probabilistic weight writing grows sharper with dimensionality. On <code>SmartGrid-256</code>, a dense <code>MLP-Adam</code> trained on 256 samples drowns in 255 binary features (<code>0.6705</code> AUC), whereas zero-shot <code>WSP-Zero</code> reaches <code>0.8414</code> AUC with zero training data. On real <code>UCI Heart Disease</code> patients, 19 LLM-written probabilities (7.7s, zero patients) achieve <code>0.9188</code> ROC-AUC (<code>84.1%</code> accuracy), beating a 200-patient <code>MLP-Adam</code> by <code>+8.5</code> AUC points and peaking at <code>0.9200</code> AUC with <code>WSP + Data</code> at <code>N = 64</code>.
+      </p>
+
+      <h3 id="exp4">3.4 Experiment 4: Writing Sum-Product Network Weights (4 to 256 Variables &amp; Real Data)</h3>
+      <p>
+        <strong>What we test:</strong> Moving beyond Bayesian Networks, given a <strong>fixed SPN structure</strong>, can an LLM directly write all of its weights without seeing any data, both on the real <code>UCI Heart Disease</code> dataset and across <code>SmartGrid-4</code> through <code>SmartGrid-256</code>?
+      </p>
+      <p>
+        <strong>Setup:</strong> Using the exact same 297 real <code>UCI Heart Disease</code> patients and 5 train/test splits as Experiment 3, we fix a 4-profile SPN structure (<code>WSP-SPN</code>, 44 weights: 4 mixture weights summing to 1.0 plus 10 binary variable probabilities per profile) and ask <code>deepseek-v4.1-flash-1214</code> to fill in all weights from scratch (0 training patients). At test time, all 9 clinical features jointly determine which profiles best match the patient. We compare zero-shot <code>WSP-SPN</code> against two data-trained baselines on <code>N = 16</code> to <code>200</code> real patients: (1) <strong><code>EM-SPN</code></strong> (the exact same 4-profile SPN trained from random starting weights using Expectation-Maximization, the standard iterative algorithm for learning SPNs from data) and (2) the <strong><code>MLP-Adam</code></strong> neural network from Experiment 3. (Results for deterministic Selective SPNs are reported separately in <a href="#appendix-a">Appendix A</a>.)
+      </p>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp4-reg-prompt">Show Prompt (SPN)</button>
+        <button class="trace-btn" data-target="exp4-reg-resp">Show Raw Response (SPN)</button>
+      </div>
+      <pre id="exp4-reg-prompt" class="trace-panel">[User]
+Write the weights of a smooth, decomposable Sum-Product Network (SPN) with K=4 latent mixture components modeling cardiology patients evaluated for coronary HeartDisease.
+Variables (10 binary columns in exact order):
+["AgeOver55", "Male", "AsymptomaticChestPain", "HighBP", "HighCholesterol", "LowMaxHeartRate", "ExerciseAngina", "STDepression", "MajorVesselsBlocked", "HeartDisease"]
+
+SPN structure:
+  P(X, HeartDisease) = sum_{k=0}^3 w_k * prod_{j=0}^9 Bernoulli(v_j; leaf_probs[k][j])
+
+Think of the 4 sum branches as latent clinical regimes (e.g., healthy low-risk, older/risk-factor without angina, asymptomatic silent CAD, severe symptomatic multi-vessel CAD).
+Return ONLY valid JSON:
+{
+  "mixture_weights": [w0, w1, w2, w3],  // non-negative, sum to 1.0
+  "leaf_probs": [[10 floats in (0.01,0.99)], ...]  // 4 rows x 10 cols
+}</pre>
+      <pre id="exp4-reg-resp" class="trace-panel">{
+  "mixture_weights": [0.35, 0.30, 0.20, 0.15],
+  "leaf_probs": [
+    [0.15, 0.35, 0.10, 0.15, 0.20, 0.10, 0.05, 0.05, 0.03, 0.02],
+    [0.75, 0.55, 0.15, 0.65, 0.60, 0.35, 0.10, 0.15, 0.10, 0.20],
+    [0.65, 0.70, 0.80, 0.55, 0.50, 0.45, 0.15, 0.20, 0.35, 0.55],
+    [0.70, 0.75, 0.05, 0.75, 0.70, 0.75, 0.80, 0.75, 0.80, 0.90]
+  ]
+}</pre>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig8-spn-arch" viewBox="0 0 640 182" width="100%" role="img" aria-label="Resulting zero-shot SPN written by deepseek-v4.1-flash-1214" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <text x="14" y="18" font-size="11.5" font-weight="700" fill="#1e293b">WSP-SPN (44 weights, 0 patients &rarr; 0.9032 AUC): 4 clinical profiles written zero-shot</text>
+            <!-- Edges from Root Sum to 4 Product nodes -->
+            <line x1="320" y1="44" x2="85" y2="84" stroke="#94a3b8" stroke-width="1.4"/>
+            <line x1="320" y1="44" x2="242" y2="84" stroke="#94a3b8" stroke-width="1.4"/>
+            <line x1="320" y1="44" x2="398" y2="84" stroke="#94a3b8" stroke-width="1.4"/>
+            <line x1="320" y1="44" x2="555" y2="84" stroke="#94a3b8" stroke-width="1.4"/>
+            <!-- Sum Weight Labels -->
+            <rect x="174" y="52" width="32" height="15" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="190" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">0.35</text>
+            <rect x="262" y="54" width="32" height="15" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="278" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">0.30</text>
+            <rect x="346" y="54" width="32" height="15" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="362" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">0.20</text>
+            <rect x="434" y="52" width="32" height="15" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="450" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">0.15</text>
+            <!-- Root Sum Node -->
+            <circle cx="320" cy="44" r="13" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="320" y="48.5" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">+</text>
+            <!-- 4 Product Nodes + Leaf Cards -->
+            <line x1="85" y1="96" x2="85" y2="108" stroke="#94a3b8" stroke-width="1.3"/>
+            <circle cx="85" cy="84" r="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="85" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">&times;</text>
+            <rect x="12" y="108" width="146" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="85" y="122" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Profile 1: Low Risk</text>
+            <text x="85" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">HeartDisease = 0.02</text>
+            <text x="85" y="150" text-anchor="middle" font-size="8.6" fill="#475569">Blocked 0.03 &middot; Angina 0.05</text>
+            <text x="85" y="162" text-anchor="middle" font-size="8.6" fill="#475569">Age&gt;55 0.15 &middot; (+6 leaves)</text>
+            <line x1="242" y1="96" x2="242" y2="108" stroke="#94a3b8" stroke-width="1.3"/>
+            <circle cx="242" cy="84" r="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="242" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">&times;</text>
+            <rect x="169" y="108" width="146" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="242" y="122" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Profile 2: Older / High BP</text>
+            <text x="242" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">HeartDisease = 0.20</text>
+            <text x="242" y="150" text-anchor="middle" font-size="8.6" fill="#475569">Age&gt;55 0.75 &middot; HighBP 0.65</text>
+            <text x="242" y="162" text-anchor="middle" font-size="8.6" fill="#475569">Angina 0.10 &middot; (+6 leaves)</text>
+            <line x1="398" y1="96" x2="398" y2="108" stroke="#94a3b8" stroke-width="1.3"/>
+            <circle cx="398" cy="84" r="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="398" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">&times;</text>
+            <rect x="325" y="108" width="146" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="398" y="122" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Profile 3: Silent Disease</text>
+            <text x="398" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">HeartDisease = 0.55</text>
+            <text x="398" y="150" text-anchor="middle" font-size="8.6" fill="#475569">AsympPain 0.80 &middot; Blocked 0.35</text>
+            <text x="398" y="162" text-anchor="middle" font-size="8.6" fill="#475569">Angina 0.15 &middot; (+6 leaves)</text>
+            <line x1="555" y1="96" x2="555" y2="108" stroke="#94a3b8" stroke-width="1.3"/>
+            <circle cx="555" cy="84" r="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="555" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">&times;</text>
+            <rect x="482" y="108" width="146" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="555" y="122" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Profile 4: Severe</text>
+            <text x="555" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">HeartDisease = 0.90</text>
+            <text x="555" y="150" text-anchor="middle" font-size="8.6" fill="#475569">Blocked 0.80 &middot; Angina 0.80</text>
+            <text x="555" y="162" text-anchor="middle" font-size="8.6" fill="#475569">STDepr 0.75 &middot; (+6 leaves)</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 8: Resulting Zero-Shot SPN Written by <code>deepseek-v4.1-flash-1214</code> (0 Patients).</strong> Every number shown was written directly by the LLM in one 6.0-second pass (full JSON in the button above). The 4 branches form readable clinical profiles ranging from low risk (<code>HeartDisease = 0.02</code>) to severe disease (<code>0.90</code>).
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig8-spn-uci" viewBox="0 0 640 245" width="100%" role="img" aria-label="Sum-Product Network comparison on Real UCI Heart Disease comparing WSP-SPN, EM-SPN, and MLP-Adam" style="display:block;font-family:'Crimson Pro',Georgia,serif;"></svg>
+        </div>
+        <figcaption>
+          <strong>Figure 9: Zero-Shot SPN vs. Data-Trained Baselines on Real <code>UCI Heart Disease</code> (5 Splits).</strong> Zero-shot <code>WSP-SPN</code> (green dashed, 0 patients, 6.0s) reaches <code>0.9032</code> ROC-AUC (<code>83.5%</code> accuracy), beating both a 200-patient neural network (<code>MLP-Adam</code>, <code>0.8337</code>) and a 200-patient <code>EM-SPN</code> (<code>0.8937</code>).
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">Training Data</th>
+              <th class="num">Weights</th>
+              <th class="num">ROC-AUC &uarr;</th>
+              <th class="num">Accuracy &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>WSP-SPN</code> (Zero-Shot, 6.0s)</td><td class="num">0 patients</td><td class="num">44</td><td class="num ok">0.9032</td><td class="num ok">83.5%</td></tr>
+            <tr><td><code>EM-SPN</code> (Random start, 20 steps)</td><td class="num">16 / 64 / 200</td><td class="num">44</td><td class="num">0.8015 / 0.8835 / 0.8937</td><td class="num">68.7% / 77.3% / 78.4%</td></tr>
+            <tr><td><code>MLP-Adam</code> (2-layer ReLU)</td><td class="num">16 / 64 / 200</td><td class="num">257</td><td class="num">0.7721 / 0.8334 / 0.8337</td><td class="num">68.3% / 77.5% / 76.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Results (Real <code>UCI Heart Disease</code>):</strong> With zero patient data, <code>WSP-SPN</code> is valid on the first try and reaches <code>0.9032</code> ROC-AUC (<code>83.5%</code> accuracy) in 6.0s, beating a 200-patient neural network (<code>MLP-Adam</code>, <code>0.8337</code> AUC) by <code>+7.0</code> AUC points and outperforming a 200-patient <code>EM-SPN</code> (<code>0.8937</code> AUC).
+      </p>
+
+      <p>
+        <strong>Scaling Fixed-Structure SPN Weights (<code>SmartGrid-4</code> to <code>SmartGrid-256</code>):</strong> We next scale the 4-profile SPN from 4 variables (20 weights) up to 256 variables (1,028 dense flat floats), comparing zero-shot <code>WSP-SPN</code> against <code>EM-SPN (N=64)</code> on 500 held-out test cases:
+      </p>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Network (Weights)</th>
+              <th class="num"><code>WSP-SPN</code> (0 data)</th>
+              <th class="num"><code>EM-SPN</code> (N=64)</th>
+              <th class="num">LLM Time</th>
+              <th class="num">EM Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SmartGrid-4</code> (20w)</td><td class="num ok">0.7684 (valid)</td><td class="num">0.8184</td><td class="num">2.1s</td><td class="num">0.3 ms</td></tr>
+            <tr><td><code>SmartGrid-8</code> (36w)</td><td class="num ok">0.8031 (valid)</td><td class="num">0.8474</td><td class="num">2.7s</td><td class="num">0.3 ms</td></tr>
+            <tr><td><code>SmartGrid-16</code> (68w)</td><td class="num ok">0.7548 (valid)</td><td class="num">0.7366</td><td class="num">4.7s</td><td class="num">0.3 ms</td></tr>
+            <tr><td><code>SmartGrid-32</code> (132w)</td><td class="num ok">0.7227 (valid)</td><td class="num">0.5651</td><td class="num">7.4s</td><td class="num">0.5 ms</td></tr>
+            <tr><td><code>SmartGrid-64</code> (260w)</td><td class="num ok">0.6703 (valid)</td><td class="num">0.6652</td><td class="num">7.2s</td><td class="num">0.5 ms</td></tr>
+            <tr><td><code>SmartGrid-128</code> (516w)</td><td class="num ok">0.6916 (valid)</td><td class="num">0.6243</td><td class="num">21.6s</td><td class="num">0.7 ms</td></tr>
+            <tr><td><code>SmartGrid-256</code> (1028w)</td><td class="num">Invalid JSON</td><td class="num">0.5169</td><td class="num">53.7s</td><td class="num">0.9 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Scaling Takeaway:</strong> Zero-shot <code>WSP-SPN</code> stays 100% valid from 4 up to <strong>128 variables</strong> (516 weights) and beats 64-sample <code>EM-SPN</code> on all scales from 16 to 128 variables (by up to <code>+15.8</code> AUC points at <code>V = 32</code>). Note the clear runtime trade-off: local <code>EM-SPN</code> runs in under <code>1 ms</code> once data has been collected, whereas LLM weight writing takes <code>2.1s</code> to <code>21.6s</code> but needs zero data to start. At <strong>256 variables</strong>, asking for 1,028 raw dense floats in a single flat matrix crosses a formatting boundary (invalid JSON).
+      </p>
+
+      <h3 id="exp5">3.5 Experiment 5: Designing SPN Structure and Weights Jointly (4 to 256 Variables &amp; Real Data)</h3>
+      <p>
+        <strong>What we test:</strong> In Experiment 4, we fixed the SPN structure in advance. Here we remove that scaffolding: given only the variable names and zero training data, can an LLM invent a valid SPN <strong>structure</strong> (choosing the layers, branches, and variable groupings itself) and write all of its <strong>weights</strong> in one pass?
+      </p>
+      <p>
+        <strong>Setup:</strong> We give <code>deepseek-v4.1-flash-1214</code> a minimal 3-node JSON grammar (<code>sum</code>, <code>product</code>, and <code>leaf</code>) and ask it to build a complete SPN from scratch, verifying smoothness (every Sum branch covers the exact same variables), decomposability (every Product child covers non-overlapping variables), and exact coverage of all variables. We test on real <code>UCI Heart Disease</code> (5 splits) and across <code>SmartGrid-4</code> through <code>SmartGrid-256</code>.
+      </p>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="exp5-gen-prompt">Show Prompt (Free SPN)</button>
+      </div>
+      <pre id="exp5-gen-prompt" class="trace-panel">[User]
+Design BOTH the structure AND weights of a smooth, decomposable Sum-Product Network (SPN) modeling cardiology patients evaluated for coronary HeartDisease.
+
+You must model all 10 binary variables:
+["AgeOver55", "Male", "AsymptomaticChestPain", "HighBP", "HighCholesterol", "LowMaxHeartRate", "ExerciseAngina", "STDepression", "MajorVesselsBlocked", "HeartDisease"]
+
+You are free to design ANY valid SPN hierarchy using these 3 JSON node types:
+1. Sum node: {"type": "sum", "weights": [w1, w2, ...], "children": [node1, node2, ...]}
+2. Product node: {"type": "product", "children": [node1, node2, ...]}
+3. Leaf node: {"type": "leaf", "var": "&lt;var_name&gt;", "p": float in (0.01, 0.99)}
+
+The root node must cover all 10 variables. Return ONLY the root JSON object.</pre>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig10-spn-struct" viewBox="0 0 640 176" width="100%" role="img" aria-label="LLM-designed depth-5 modular SPN on UCI Heart Disease" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <text x="14" y="18" font-size="11.5" font-weight="700" fill="#1e293b">Free-SPN (Depth 5, 87 weights, 10.1s &rarr; 0.8909 AUC): LLM invented 4 clinical sub-circuits</text>
+            <!-- Root Sum to 3 Product Risk Branches -->
+            <line x1="320" y1="42" x2="110" y2="74" stroke="#94a3b8" stroke-width="1.4"/>
+            <line x1="320" y1="42" x2="320" y2="74" stroke="#2563eb" stroke-width="1.8"/>
+            <line x1="320" y1="42" x2="530" y2="74" stroke="#94a3b8" stroke-width="1.4"/>
+            <rect x="195" y="45" width="32" height="14" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="211" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">0.35</text>
+            <rect x="328" y="49" width="32" height="14" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="344" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">0.40</text>
+            <rect x="413" y="45" width="32" height="14" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="429" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">0.25</text>
+            <circle cx="320" cy="42" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.7"/>
+            <text x="320" y="46.5" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">+</text>
+            <!-- 3 Risk Product Nodes -->
+            <rect x="52" y="72" width="116" height="22" rx="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="110" y="86" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">&times; Low Risk (4 modules)</text>
+            <rect x="254" y="72" width="132" height="22" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="320" y="86" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">&times; Each branch factors into:</text>
+            <rect x="472" y="72" width="116" height="22" rx="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="530" y="86" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">&times; High Risk (4 modules)</text>
+            <!-- 4 Clinical Sub-Circuits invented by LLM -->
+            <line x1="320" y1="94" x2="85" y2="114" stroke="#2563eb" stroke-width="1.3"/>
+            <line x1="320" y1="94" x2="242" y2="114" stroke="#2563eb" stroke-width="1.3"/>
+            <line x1="320" y1="94" x2="398" y2="114" stroke="#2563eb" stroke-width="1.3"/>
+            <line x1="320" y1="94" x2="555" y2="114" stroke="#2563eb" stroke-width="1.3"/>
+            <rect x="12" y="114" width="146" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="85" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">1. Demographics (2-way +)</text>
+            <text x="85" y="143" text-anchor="middle" font-size="8.6" fill="#0f4c81">AgeOver55, Male</text>
+            <text x="85" y="157" text-anchor="middle" font-size="8.4" fill="#64748b">2 nested Product leaves</text>
+            <rect x="169" y="114" width="146" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="242" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">2. Metabolic (2-way +)</text>
+            <text x="242" y="143" text-anchor="middle" font-size="8.6" fill="#0f4c81">HighBP, HighCholesterol</text>
+            <text x="242" y="157" text-anchor="middle" font-size="8.4" fill="#64748b">2 nested Product leaves</text>
+            <rect x="325" y="114" width="146" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="398" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">3. Stress Test (2-way +)</text>
+            <text x="398" y="143" text-anchor="middle" font-size="8.4" fill="#0f4c81">Asymp, Angina, STDepr, HR</text>
+            <text x="398" y="157" text-anchor="middle" font-size="8.4" fill="#64748b">2 nested Product leaves</text>
+            <rect x="482" y="114" width="146" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="555" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">4. Outcome (2-way +)</text>
+            <text x="555" y="143" text-anchor="middle" font-size="8.6" fill="#0f4c81">Blocked, HeartDisease</text>
+            <text x="555" y="157" text-anchor="middle" font-size="8.4" fill="#64748b">2 nested Product leaves</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 10: SPN Structure and Weights Invented Zero-Shot by <code>deepseek-v4.1-flash-1214</code> (0 Patients).</strong> Without being told how to group the 10 variables, the LLM built a depth-5 circuit (13 Sum, 27 Product, 60 Leaves, 87 weights) in 10.1s that automatically factors each risk tier into 4 clinical modules (Demographics, Metabolic, Stress Test, and Outcome), reaching <code>0.8909</code> ROC-AUC.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Model (Real <code>UCI Heart Disease</code>)</th>
+              <th class="num">Valid SPN?</th>
+              <th class="num">Depth</th>
+              <th class="num">Nodes (+ / &times; / Leaf)</th>
+              <th class="num">Weights</th>
+              <th class="num">Time</th>
+              <th class="num">ROC-AUC &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Free-SPN</code> (Structure + Weights, 0 data)</td><td class="num ok">Yes (0 errors)</td><td class="num">5</td><td class="num">13 / 27 / 60</td><td class="num">87</td><td class="num">10.1s</td><td class="num ok">0.8909</td></tr>
+            <tr style="border-top:1px solid #d4d4d4;"><td><em>Ref:</em> <code>WSP-SPN</code> (Fixed struct, Exp 4, 0 data)</td><td class="num ok">Yes</td><td class="num">3</td><td class="num">1 / 4 / 40</td><td class="num">44</td><td class="num">6.0s</td><td class="num ok">0.9032</td></tr>
+            <tr><td><em>Ref:</em> <code>MLP-Adam</code> (200 real patients)</td><td class="num">-</td><td class="num">3</td><td class="num">-</td><td class="num">257</td><td class="num">-</td><td class="num">0.8337</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Results (Real <code>UCI Heart Disease</code>):</strong> <code>Free-SPN</code> passes every structural check (smoothness, decomposability, exact coverage of all 10 variables) on the first try. Independently discovering a modular 5-layer clinical architecture, it reaches <code>0.8909</code> ROC-AUC with zero training patients, beating a 200-patient <code>MLP-Adam</code> by <code>+5.7</code> AUC points.
+      </p>
+
+      <p>
+        <strong>Scaling Free-Form SPN Structure + Weights (<code>SmartGrid-4</code> to <code>SmartGrid-256</code>):</strong> Finally, we give <code>deepseek-v4.1-flash-1214</code> only the variable lists for <code>SmartGrid-4</code> through <code>SmartGrid-256</code> and let it design its own hierarchical SPN structure and weights from scratch:
+      </p>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Network</th>
+              <th class="num">Valid SPN? (Smooth &amp; Decomp.)</th>
+              <th class="num">Depth</th>
+              <th class="num">Weights Written</th>
+              <th class="num">Held-Out AUC (0 data)</th>
+              <th class="num">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SmartGrid-4</code></td><td class="num ok">Yes (0 errors)</td><td class="num">3</td><td class="num">15</td><td class="num">0.7325</td><td class="num">4.4s</td></tr>
+            <tr><td><code>SmartGrid-8</code></td><td class="num ok">Yes (0 errors)</td><td class="num">3</td><td class="num">27</td><td class="num ok">0.8382</td><td class="num">5.5s</td></tr>
+            <tr><td><code>SmartGrid-16</code></td><td class="num ok">Yes (0 errors)</td><td class="num">4</td><td class="num">186</td><td class="num">0.6168</td><td class="num">13.4s</td></tr>
+            <tr><td><code>SmartGrid-32</code></td><td class="num ok">Yes (0 errors)</td><td class="num">4</td><td class="num">225</td><td class="num ok">0.7627</td><td class="num">11.0s</td></tr>
+            <tr><td><code>SmartGrid-64</code></td><td class="num ok">Yes (0 errors)</td><td class="num">4</td><td class="num">195</td><td class="num">0.6968</td><td class="num">15.2s</td></tr>
+            <tr><td><code>SmartGrid-128</code></td><td class="num ok">Yes (0 errors)</td><td class="num">4</td><td class="num">387</td><td class="num">0.5286</td><td class="num">17.2s</td></tr>
+            <tr><td><code>SmartGrid-256</code></td><td class="num ok">Yes (0 errors)</td><td class="num">4</td><td class="num">514</td><td class="num">0.6127</td><td class="num">25.0s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Scaling Takeaway:</strong> Remarkably, when allowed to choose its own modular hierarchy, <code>deepseek-v4.1-flash-1214</code> produces <strong>100% smooth, decomposable SPNs across all 7 scales including 256 variables</strong> (depth 4, 514 weights in 25.0s, succeeding where the flat 1,028-weight matrix in Experiment 4 broke). At the same time, predictive AUC on <code>SmartGrid-128</code> and <code>SmartGrid-256</code> drops well below the Bayesian Network's <code>0.8414</code> AUC because a shallow global mixture spreads probability mass across hundreds of correlated zone variables instead of isolating the 3 direct parents of <code>GridAlert</code>.
+      </p>
+
+      <h3 id="exp6">3.6 Experiment 6: Exact Missing-Data Inference with Arithmetic Circuits</h3>
+      <p>
+        <strong>Why missing inputs matter:</strong> A trained neural network requires a number for every input feature. When inputs are missing at test time (a patient has not had a stress test yet, or sensors go offline), you must guess placeholder values (<em>imputation</em>, such as filling in <code>0</code> or the dataset average), which can distort predictions. A probabilistic model avoids guessing by summing over all possible states of any missing variable (<em>exact marginalization</em>).
+      </p>
+      <p>
+        <strong>Why compile to an Arithmetic Circuit (AC)?</strong> A Bayesian Network is easy for an LLM to write, but summing out many missing variables directly on a general BN can be exponentially slow (NP-hard). Compiling the BN into an <strong>Arithmetic Circuit</strong> pays that structural cost once up front, turning every missing-data query into a single fast pass of additions and multiplications. A smooth, decomposable <strong>SPN</strong> is already in this exact circuit form, so both models can run directly as ACs with zero retraining. Figure 11 shows this compilation on our 4-node diamond BN from Experiment 1 when two intermediate variables are missing.
+      </p>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig11-ac-compile" viewBox="0 0 640 248" width="100%" role="img" aria-label="Compiling the 4-node Coffee Shop diamond BN from Experiment 1 into an Arithmetic Circuit to marginalize missing variables MorningRush and BaristaBusy" style="display:block;font-family:'Crimson Pro',Georgia,serif;">
+            <defs>
+              <marker id="m-ac-bn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#047857"/>
+              </marker>
+            </defs>
+            <!-- Left Panel: 4-node diamond BN from Exp 1 -->
+            <rect x="8" y="8" width="206" height="232" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="111" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. Zero-Shot BN (Exp 1)</text>
+            <!-- Diamond edges -->
+            <line x1="94" y1="64" x2="64" y2="96" stroke="#047857" stroke-width="1.4" marker-end="url(#m-ac-bn)"/>
+            <line x1="128" y1="64" x2="158" y2="96" stroke="#047857" stroke-width="1.4" marker-end="url(#m-ac-bn)"/>
+            <line x1="64" y1="128" x2="94" y2="158" stroke="#047857" stroke-width="1.4" marker-end="url(#m-ac-bn)"/>
+            <line x1="158" y1="128" x2="128" y2="158" stroke="#047857" stroke-width="1.4" marker-end="url(#m-ac-bn)"/>
+            <!-- Nodes -->
+            <rect x="60" y="38" width="102" height="26" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <text x="111" y="54" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45309">Rush = ? (Missing)</text>
+            <rect x="16" y="98" width="90" height="30" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <text x="61" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Busy = ?</text>
+            <text x="61" y="123" text-anchor="middle" font-size="8" fill="#92400e">(Missing)</text>
+            <rect x="116" y="98" width="90" height="30" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+            <text x="161" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">Fault = ?</text>
+            <text x="161" y="123" text-anchor="middle" font-size="8" fill="#047857">(Query)</text>
+            <rect x="58" y="160" width="106" height="26" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="111" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">LongWait = 1</text>
+            <text x="111" y="205" text-anchor="middle" font-size="8.4" fill="#475569">Diamond loop couples Rush,</text>
+            <text x="111" y="218" text-anchor="middle" font-size="8.4" fill="#475569">Busy, and Fault together.</text>
+
+            <!-- Arrow -->
+            <text x="232" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">&rarr;</text>
+            <text x="232" y="130" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Compile</text>
+            <text x="232" y="141" text-anchor="middle" font-size="8.5" fill="#64748b">once</text>
+
+            <!-- Right Panel: Compiled Arithmetic Circuit -->
+            <rect x="250" y="8" width="382" height="232" rx="4" fill="#ffffff" stroke="#a7f3d0"/>
+            <text x="441" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">2. Compiled Arithmetic Circuit (Shared + / &times; Gates)</text>
+
+            <!-- Root + over Rush=0 and Rush=1 -->
+            <line x1="441" y1="54" x2="345" y2="84" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="441" y1="54" x2="537" y2="84" stroke="#047857" stroke-width="1.5"/>
+            <circle cx="441" cy="50" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="441" y="54.5" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">+</text>
+            <text x="366" y="64" font-size="8.2" fill="#64748b">Rush=0 (0.75)</text>
+            <text x="466" y="64" font-size="8.2" fill="#047857">Rush=1 (0.25)</text>
+
+            <!-- Two Product Nodes -->
+            <line x1="345" y1="96" x2="305" y2="124" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="345" y1="96" x2="386" y2="124" stroke="#94a3b8" stroke-width="1.2"/>
+            <circle cx="345" cy="86" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="345" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">&times;</text>
+
+            <line x1="537" y1="96" x2="496" y2="124" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="537" y1="96" x2="578" y2="124" stroke="#94a3b8" stroke-width="1.2"/>
+            <circle cx="537" cy="86" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="537" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">&times;</text>
+
+            <!-- Shared Busy+LongWait sub-circuits (marginalizing Busy=0 and Busy=1) -->
+            <rect x="260" y="124" width="88" height="44" rx="4" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="304" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">&Sigma; Busy &isin; {0,1}</text>
+            <text x="304" y="150" text-anchor="middle" font-size="8" fill="#475569">P(Busy|R=0) &times;</text>
+            <text x="304" y="161" text-anchor="middle" font-size="8" fill="#1e40af">P(Wait=1|B,F)</text>
+
+            <rect x="354" y="124" width="76" height="44" rx="4" fill="#ecfdf5" stroke="#047857"/>
+            <text x="392" y="140" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">P(Fault|R=0)</text>
+            <text x="392" y="155" text-anchor="middle" font-size="8.2" fill="#047857">0.03 | 0.97</text>
+
+            <rect x="452" y="124" width="88" height="44" rx="4" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="496" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">&Sigma; Busy &isin; {0,1}</text>
+            <text x="496" y="150" text-anchor="middle" font-size="8" fill="#475569">P(Busy|R=1) &times;</text>
+            <text x="496" y="161" text-anchor="middle" font-size="8" fill="#1e40af">P(Wait=1|B,F)</text>
+
+            <rect x="546" y="124" width="76" height="44" rx="4" fill="#ecfdf5" stroke="#047857"/>
+            <text x="584" y="140" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">P(Fault|R=1)</text>
+            <text x="584" y="155" text-anchor="middle" font-size="8.2" fill="#047857">0.08 | 0.92</text>
+
+            <!-- Exact Result Bar -->
+            <rect x="260" y="182" width="362" height="46" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+            <text x="441" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">One Upward Pass Sums Out Both Missing Variables Exactly:</text>
+            <text x="441" y="213" text-anchor="middle" font-size="8.8" fill="#047857">Set &lambda;(Rush=0)=&lambda;(Rush=1)=1 and &lambda;(Busy=0)=&lambda;(Busy=1)=1 &rarr; P(Fault=1 | Wait=1) = 11.6%</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>Figure 11: Compiling a Loopy 4-Node BN into an Arithmetic Circuit.</strong> In our Coffee Shop BN (left), <code>MorningRush</code> and <code>BaristaBusy</code> are both missing while <code>LongWait = 1</code> is observed. Compiling the BN once into an AC (right) unfolds the diamond into shared <code>+</code> and <code>&times;</code> gates; setting the missing variables' indicators to <code>1</code> computes the exact posterior (<code>11.6%</code>) in one fast pass with zero guessing.
+        </figcaption>
+      </figure>
+
+      <p>
+        <strong>Benchmark (Missing Clinical Tests &amp; Offline Grid Sensors):</strong> We now test our zero-shot <code>WSP-BN</code> (compiled to an AC) and <code>WSP-SPN</code> (evaluated directly as an AC) with <strong>zero retraining</strong> against a 200-patient / 256-sample <code>MLP-Adam</code> using mean or zero imputation. Figure 12 shows real <code>UCI Heart Disease</code> as <code>0%</code> to <code>75%</code> of clinical tests are masked out at test time (5 splits &times; 5 random masks), and the table below adds <code>SmartGrid-16</code>, <code>64</code>, and <code>256</code> with <code>50%</code> of sensors offline.
+      </p>
+
+      <figure>
+        <div class="fig-box">
+          <svg id="fig11-ac-missing" viewBox="0 0 640 245" width="100%" role="img" aria-label="Arithmetic Circuit exact marginalization vs MLP imputation on Real UCI Heart Disease from 0% to 75% missing clinical tests" style="display:block;font-family:'Crimson Pro',Georgia,serif;"></svg>
+        </div>
+        <figcaption>
+          <strong>Figure 12: Exact Marginalization vs. Neural Imputation (Real <code>UCI Heart Disease</code>, 5 Splits).</strong> Even when <code>75%</code> of clinical tests are missing, both zero-shot ACs (<code>WSP-BN-AC</code> green, <code>WSP-SPN-AC</code> blue; 0 patients) beat a 200-patient <code>MLP-Adam</code> with mean or zero imputation by <code>+8.4</code> to <code>+9.8</code> AUC points.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Benchmark &amp; Missingness</th>
+              <th class="num"><code>WSP-BN-AC</code> (0 data)</th>
+              <th class="num"><code>WSP-SPN-AC</code> (0 data)</th>
+              <th class="num"><code>MLP-Adam</code> (Mean Imp.)</th>
+              <th class="num"><code>MLP-Adam</code> (Zero Imp.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>UCI Heart</strong> (0% missing)</td><td class="num ok">0.9026 (82.7%)</td><td class="num ok">0.8629 (80.4%)</td><td class="num">0.8504</td><td class="num">0.8504</td></tr>
+            <tr><td><strong>UCI Heart</strong> (25% missing)</td><td class="num ok">0.8726 (78.6%)</td><td class="num ok">0.8424 (76.3%)</td><td class="num">0.8208</td><td class="num">0.7966</td></tr>
+            <tr><td><strong>UCI Heart</strong> (50% missing)</td><td class="num ok">0.8425 (76.0%)</td><td class="num ok">0.8239 (72.8%)</td><td class="num">0.7752</td><td class="num">0.6801</td></tr>
+            <tr><td><strong>UCI Heart</strong> (75% missing)</td><td class="num ok">0.7508 (68.5%)</td><td class="num ok">0.7419 (64.1%)</td><td class="num">0.6665</td><td class="num">0.6533</td></tr>
+            <tr style="border-top:1px solid #d4d4d4;"><td><code>SmartGrid-16</code> (50% offline)</td><td class="num ok">0.7382</td><td class="num">-</td><td class="num">0.6151</td><td class="num">-</td></tr>
+            <tr><td><code>SmartGrid-64</code> (50% offline)</td><td class="num ok">0.6852</td><td class="num">-</td><td class="num">0.5817</td><td class="num">-</td></tr>
+            <tr><td><code>SmartGrid-256</code> (50% offline)</td><td class="num ok">0.7635</td><td class="num">-</td><td class="num">0.6210</td><td class="num">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Bonus (Which Missing Test Should We Order Next?):</strong> One downward pass through the same AC computes exact sensitivities for every unobserved variable. For a patient with only <code>AgeOver55 = 1</code>, <code>Male = 1</code>, and <code>HighBP = 1</code> observed (all 6 cardiac tests missing; baseline risk <code>75.6%</code>), the circuit immediately ranks the missing tests by diagnostic swing:
+      </p>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Missing Clinical Test</th>
+              <th class="num">If Negative (0)</th>
+              <th class="num">If Positive (1)</th>
+              <th class="num">Exact Diagnostic Swing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>MajorVesselsBlocked</code></td><td class="num">50.8%</td><td class="num">93.3%</td><td class="num ok">42.5%</td></tr>
+            <tr><td><code>LowMaxHeartRate</code></td><td class="num">59.4%</td><td class="num">86.8%</td><td class="num">27.5%</td></tr>
+            <tr><td><code>STDepression</code></td><td class="num">62.6%</td><td class="num">89.1%</td><td class="num">26.5%</td></tr>
+            <tr><td><code>ExerciseAngina</code></td><td class="num">63.6%</td><td class="num">89.5%</td><td class="num">25.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Results:</strong> Compiling zero-shot probabilistic models into Arithmetic Circuits preserves exact missing-data inference without retraining, beating a 200-patient neural network by <code>+8.4</code> to <code>+9.8</code> AUC points at 75% missingness on real <code>UCI Heart Disease</code> and by <code>+14.3</code> AUC points at 50% offline sensors on <code>SmartGrid-256</code>.
+      </p>
+    </section>
+
+    <section id="related-work">
+      <h2>4. Related Work</h2>
+      <p>
+        This work sits at the intersection of three lines of research:
+      </p>
+      <ul class="points">
+        <li><strong>Weight-Space Programming for Neural Networks:</strong> Takehi et al. <a class="cite" href="#ref-1">[1]</a> introduced Weight-Space Programming (WSP), showing that frontier LLMs can directly inspect and synthesize neural network weights without gradient descent. Follow-up studies explored applying neural WSP to clinical decision auditing (Nusrat &amp; Nusrat <a class="cite" href="#ref-6">[6]</a>) and reinforcement learning policy verification (Gross <a class="cite" href="#ref-8">[8]</a>), while highlighting how distributed, overlapping neural weights make reliable editing and certification difficult.</li>
+        <li><strong>LLMs for Bayesian Networks and Prior Elicitation:</strong> Several recent works use LLMs to suggest causal graph edges or elicit Bayesian Network probability tables as informative priors for low-data learning (for example, Nafar et al. <a class="cite" href="#ref-9">[9]</a>). We build on this idea by placing Bayesian Networks inside the broader WSP paradigm, testing joint structure-and-weight synthesis up to 256 variables, and comparing them directly against neural networks and tractable circuit models.</li>
+        <li><strong>Tractable Probabilistic Models and Probabilistic Circuits:</strong> Our architectures draw on classic Bayesian Networks (Pearl <a class="cite" href="#ref-2">[2]</a>), Arithmetic Circuits (Darwiche <a class="cite" href="#ref-3">[3]</a>), Sum-Product Networks (Poon &amp; Domingos <a class="cite" href="#ref-4">[4]</a>; Peharz et al. <a class="cite" href="#ref-7">[7]</a>), and the unifying Probabilistic Circuits framework (Choi et al. <a class="cite" href="#ref-5">[5]</a>). To our knowledge, this is the first study evaluating LLMs as direct weight-space programmers for Sum-Product Networks (both weights and free-form circuit hierarchies) and compiled Arithmetic Circuits.</li>
+      </ul>
+    </section>
+
+    <section id="future-work">
+      <h2>5. Limitations and Future Work</h2>
+      <p>
+        These early results are encouraging, but several clear limitations point to important next steps:
+      </p>
+      <ul class="points">
+        <li><strong>Beyond Binary Variables:</strong> Every experiment in this paper uses discrete binary (<code>0/1</code>) variables. Extending probabilistic WSP to multi-category (multinomial) tables and continuous distributions (such as Gaussian leaves and continuous Probabilistic Circuits) is an essential next step for real-world tabular and sensor data.</li>
+        <li><strong>Scaling Reliability and Modular Synthesis:</strong> One-shot JSON generation is not infallible at large scale: we observed a cycle and bitstring inversion at <code>SmartGrid-64</code> (Experiments 1 and 2) and a formatting breakdown when emitting over 1,020 flat SPN weights at <code>SmartGrid-256</code> (Experiment 4). Pairing LLMs with fast automated validators (cycle, smoothness, and decomposability checks) and modular sub-circuit generation should enable reliable scaling well beyond 256 variables.</li>
+        <li><strong>Single LLM and Domain-Knowledge Dependence:</strong> All experiments used a single model (<code>deepseek-v4.1-flash-1214</code>) on domains where the LLM has meaningful background knowledge (cardiology and power grids). Future work should benchmark multiple LLM families and test anonymized or novel domains where the LLM cannot rely on pretraining knowledge and must combine user rules with small data samples.</li>
+        <li><strong>Auditing, Bug-Fixing, and Formal Certification:</strong> This paper focused on constructing probabilistic models from scratch. A natural next direction is using LLMs to inspect, debug, and surgically edit existing probabilistic models, taking advantage of explicit probability semantics and exact Arithmetic Circuit derivatives to verify that fixes do not cause unintended side effects.</li>
+        <li><strong>Additional Probabilistic Model Families:</strong> Extending these experiments to sequential models (Hidden Markov Models and Linear-Chain CRFs), undirected models (Markov Random Fields), and logic-constrained circuits (PSDDs and Cutset Networks).</li>
+      </ul>
+    </section>
+
+    <section id="appendix-a">
+      <h2>Appendix A: Selective (Deterministic) Sum-Product Networks</h2>
+      <p>
+        In a standard SPN, multiple children of a sum node can activate simultaneously for the same input, coupling their parameters across inputs. A <strong>Selective (Deterministic) SPN</strong> <a class="cite" href="#ref-7">[7]</a> restricts each sum node so that at most one child is active for any input assignment. Partitioning the input space into non-overlapping regimes gives two useful properties: (1) every input follows a single traceable path, and (2) parameter updates from data can be computed in <strong>closed form by counting</strong> (zero iterative EM and zero gradient descent).
+      </p>
+
+      <h3>A.1 Fixed-Structure Selective SPN &amp; Closed-Form Data Updates</h3>
+      <p>
+        On real <code>UCI Heart Disease</code> (same 5 splits as Section 3.4), we partition patients into 4 non-overlapping groups based on <code>(HeartDisease, MajorVesselsBlocked)</code> (36 weights total) so all 9 clinical features participate in prediction. In a single 3.6-second call (0 patients), <code>deepseek-v4.1-flash-1214</code> produces a 100% valid Selective SPN reaching <code>0.8687</code> ROC-AUC (beating 200-patient <code>MLP-Adam</code> at <code>0.8337</code>). Updating those weights in closed form as real patients arrive (<code>WSP-Selective + Data</code>) climbs monotonically to <code>0.8936</code> AUC at <code>N = 200</code>:
+      </p>
+
+      <div class="trace-controls">
+        <button class="trace-btn" data-target="appa-sel-resp">Show Raw Response (Selective SPN)</button>
+      </div>
+      <pre id="appa-sel-resp" class="trace-panel">{
+  "bucket_weights": {"00": 0.45, "01": 0.10, "10": 0.20, "11": 0.25},
+  "bucket_leaves": {
+    "00": {"AgeOver55": 0.35, "Male": 0.45, "AsymptomaticChestPain": 0.20, "HighBP": 0.30, "HighCholesterol": 0.25, "LowMaxHeartRate": 0.30, "ExerciseAngina": 0.10, "STDepression": 0.15},
+    "01": {"AgeOver55": 0.45, "Male": 0.55, "AsymptomaticChestPain": 0.25, "HighBP": 0.40, "HighCholesterol": 0.30, "LowMaxHeartRate": 0.40, "ExerciseAngina": 0.20, "STDepression": 0.25},
+    "10": {"AgeOver55": 0.55, "Male": 0.65, "AsymptomaticChestPain": 0.30, "HighBP": 0.45, "HighCholesterol": 0.35, "LowMaxHeartRate": 0.55, "ExerciseAngina": 0.45, "STDepression": 0.50},
+    "11": {"AgeOver55": 0.65, "Male": 0.75, "AsymptomaticChestPain": 0.35, "HighBP": 0.55, "HighCholesterol": 0.40, "LowMaxHeartRate": 0.65, "ExerciseAngina": 0.60, "STDepression": 0.65}
+  }
+}</pre>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th class="num"><code>WSP-Selective</code> (0 data)</th>
+              <th class="num"><code>WSP-Selective + Data</code></th>
+              <th class="num"><code>EM-SPN</code> (Random start)</th>
+              <th class="num">LLM Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>UCI Heart</strong> (N=16 / 64 / 200)</td><td class="num ok">0.8687 (36w)</td><td class="num ok">0.8729 / 0.8806 / 0.8936</td><td class="num">0.8015 / 0.8835 / 0.8937</td><td class="num">3.6s</td></tr>
+            <tr style="border-top:1px solid #d4d4d4;"><td><code>SmartGrid-4</code> (N=64, 12w)</td><td class="num ok">0.7570</td><td class="num ok">0.8186</td><td class="num">0.8184</td><td class="num">2.5s</td></tr>
+            <tr><td><code>SmartGrid-8</code> (N=64, 28w)</td><td class="num ok">0.8396</td><td class="num ok">0.8619</td><td class="num">0.8474</td><td class="num">2.9s</td></tr>
+            <tr><td><code>SmartGrid-16</code> (N=64, 60w)</td><td class="num ok">0.7285</td><td class="num ok">0.7586</td><td class="num">0.7366</td><td class="num">5.0s</td></tr>
+            <tr><td><code>SmartGrid-32</code> (N=64, 124w)</td><td class="num ok">0.7367</td><td class="num ok">0.7557</td><td class="num">0.5651</td><td class="num">7.1s</td></tr>
+            <tr><td><code>SmartGrid-64</code> (N=64, 252w)</td><td class="num ok">0.6933</td><td class="num ok">0.7059</td><td class="num">0.6652</td><td class="num">14.7s</td></tr>
+            <tr><td><code>SmartGrid-128</code> (N=64, 508w)</td><td class="num ok">0.6859</td><td class="num ok">0.6992</td><td class="num">0.6243</td><td class="num">14.7s</td></tr>
+            <tr><td><code>SmartGrid-256</code> (1,020w)</td><td class="num">Invalid JSON</td><td class="num">-</td><td class="num">0.5169</td><td class="num">65.0s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>A.2 Free-Form Selective SPN Structure &amp; Weights</h3>
+      <p>
+        When asked to choose its own split variables on <code>UCI Heart Disease</code> (depth &le; 3, 0 patients), <code>deepseek-v4.1-flash-1214</code> generated a 100% valid 3-level decision tree (7 Split nodes, 8 leaf groups, 63 weights, 25.3s) splitting in clinical priority order on <code>MajorVesselsBlocked</code> &rarr; <code>STDepression</code> &rarr; <code>ExerciseAngina</code>, assigning <code>P(HeartDisease = 1)</code> from <code>0.05</code> (none present) up to <code>0.75</code> (all three present) and reaching <code>0.8332</code> ROC-AUC. This highlights the expressivity trade-off of shallow input-only Selective SPNs: they provide transparent single-path decision trees, whereas partitioning only on 3 input features leaves the remaining 6 features unused for predicting <code>HeartDisease</code>.
+      </p>
+    </section>
+
+    <section class="references" id="references">
+      <h2>References</h2>
+      <ol>
+        <li id="ref-1">Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026). <em>Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights.</em> MIT CSAIL. <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">rikiyat.github.io/blog/weight-space-programming</a></li>
+        <li id="ref-2">Pearl, J. (1988). <em>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference.</em> Morgan Kaufmann.</li>
+        <li id="ref-3">Darwiche, A. (2003). A differential approach to inference in Bayesian networks. <em>Journal of the ACM</em>, 50(3), 280–305.</li>
+        <li id="ref-4">Poon, H., &amp; Domingos, P. (2011). Sum-product networks: A new deep architecture. <em>Proceedings of the 27th Conference on Uncertainty in Artificial Intelligence (UAI)</em>, 337–346.</li>
+        <li id="ref-5">Choi, Y., Vergari, A., &amp; Van den Broeck, G. (2020). <em>Probabilistic Circuits: A Unifying Framework for Tractable Probabilistic Models.</em> UCLA Technical Report.</li>
+        <li id="ref-6">Nusrat, H., &amp; Nusrat, O. (2026). Weight-space programming for auditing clinical decision networks. <em>arXiv preprint arXiv:2611.05341</em>. <a href="https://arxiv.org/abs/2611.05341" target="_blank" rel="noopener">arxiv.org/abs/2611.05341</a></li>
+        <li id="ref-7">Peharz, R., Gens, R., &amp; Domingos, P. (2014). Learning selective sum-product networks. <em>ICML Workshop on Learning Tractable Probabilistic Models (LTPM)</em>.</li>
+        <li id="ref-8">Gross, D. (2026). Formal verification of weight-space programmed reinforcement learning policies. <em>arXiv preprint arXiv:2611.11604</em>. <a href="https://arxiv.org/abs/2611.11604" target="_blank" rel="noopener">arxiv.org/abs/2611.11604</a></li>
+        <li id="ref-9">Nafar, A., Venable, K. B., &amp; Kordjamshidi, P. (2025). Extracting probabilistic priors from large language models for Bayesian networks. <em>arXiv preprint arXiv:2505.15918</em>. <a href="https://arxiv.org/abs/2505.15918" target="_blank" rel="noopener">arxiv.org/abs/2505.15918</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const states = [
+        { x1: 0, x2: 0, p: "0.02" },
+        { x1: 0, x2: 1, p: "0.30" },
+        { x1: 1, x2: 0, p: "0.45" },
+        { x1: 1, x2: 1, p: "0.90" }
+      ];
+      let idx = 0;
+
+      function applyState(i) {
+        idx = i;
+        const s = states[i];
+        const setNode = (boxId, valId, edgeId, active) => {
+          const box = document.getElementById(boxId);
+          const val = document.getElementById(valId);
+          const edge = document.getElementById(edgeId);
+          box.setAttribute("fill", active ? "#ecfdf5" : "#f8fafc");
+          box.setAttribute("stroke", active ? "#047857" : "#94a3b8");
+          val.textContent = "state = " + (active ? "1" : "0");
+          val.setAttribute("fill", active ? "#047857" : "#64748b");
+          val.setAttribute("font-weight", active ? "700" : "400");
+          edge.setAttribute("stroke", active ? "#047857" : "#cbd5e1");
+          edge.setAttribute("stroke-width", active ? "2.1" : "1.3");
+          edge.setAttribute("marker-end", active ? "url(#m-bn-on)" : "url(#m-bn-off)");
+        };
+        setNode("bn-x1-box", "bn-x1-val", "bn-e1", s.x1 === 1);
+        setNode("bn-x2-box", "bn-x2-val", "bn-e2", s.x2 === 1);
+        document.getElementById("bn-y-val").textContent = "P(Y=1) = " + s.p;
+        for (let r = 0; r < 4; r++) {
+          const rect = document.getElementById("bn-r" + r);
+          rect.setAttribute("fill", r === i ? "#d1fae5" : "#ffffff");
+          rect.setAttribute("stroke", r === i ? "#059669" : "#e2e8f0");
+        }
+      }
+
+      applyState(0);
+      let timer = setInterval(() => applyState((idx + 1) % 4), 2000);
+      document.querySelectorAll("#fig1-bn .cpt-row").forEach(row => {
+        row.addEventListener("click", () => {
+          clearInterval(timer);
+          applyState(Number(row.dataset.idx));
+        });
+      });
+
+      /* Prompt / Raw Response toggle buttons */
+      document.querySelectorAll(".trace-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const panel = document.getElementById(btn.dataset.target);
+          const isOpen = panel.classList.toggle("open");
+          btn.classList.toggle("active", isOpen);
+          btn.textContent = (isOpen ? "Hide " : "Show ") + btn.textContent.replace(/^(Show|Hide)\s+/, "");
+        });
+      });
+
+      /* Interactive Exact Bayesian Inference for Experiment 1 (4-node Coffee Shop) */
+      const e1Wsp = {
+        m: 0.25, b: [0.25, 0.85], f: [0.03, 0.08],
+        w: { "00": 0.05, "01": 0.35, "10": 0.45, "11": 0.85 }
+      };
+      const e1Obs = { 0: -1, 1: -1, 3: 1 };
+      function updateExp1() {
+        const bern = (p, v) => v === 1 ? p : (1 - p);
+        let num = 0, den = 0;
+        for (let m = 0; m < 2; m++) for (let b = 0; b < 2; b++) for (let f = 0; f < 2; f++) for (let w = 0; w < 2; w++) {
+          const a = [m, b, f, w];
+          if ((e1Obs[0] !== -1 && a[0] !== e1Obs[0]) || (e1Obs[1] !== -1 && a[1] !== e1Obs[1]) || (e1Obs[3] !== -1 && a[3] !== e1Obs[3])) continue;
+          const p = bern(e1Wsp.m, m) * bern(e1Wsp.b[m], b) * bern(e1Wsp.f[m], f) * bern(e1Wsp.w["" + b + f], w);
+          den += p;
+          if (f === 1) num += p;
+        }
+        document.getElementById("e1-bef").textContent = "50.0%";
+        document.getElementById("e1-aft").textContent = (den > 0 ? (100 * num / den).toFixed(1) : "50.0") + "%";
+      }
+      document.querySelectorAll("#try-exp1 .seg").forEach(seg => {
+        seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          seg.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          e1Obs[Number(seg.dataset.var)] = Number(b.dataset.v);
+          updateExp1();
+        }));
+      });
+      updateExp1();
+
+      /* Interactive Exact Bayesian Inference for Experiment 2 (5-node Solar & Battery) */
+      const e2Obs = { SunnyDay: 1, HighApplianceLoad: 0, GridDraw: -1 };
+      function updateExp2() {
+        const bern = (p, v) => v === 1 ? p : (1 - p);
+        const battCpt = { "00": 0.75, "01": 0.15, "10": 0.90, "11": 0.45 }; // (HighLoad, SolarGen)
+        const gridCpt = { "00": 0.15, "01": 0.85, "10": 0.90, "11": 0.95 }; // (BatteryLow, HighLoad)
+        let den = 0, nG = 0, nB = 0, nS = 0;
+        for (let sun = 0; sun < 2; sun++) for (let load = 0; load < 2; load++) for (let sol = 0; sol < 2; sol++) for (let bat = 0; bat < 2; bat++) for (let gr = 0; gr < 2; gr++) {
+          if (e2Obs.SunnyDay !== -1 && sun !== e2Obs.SunnyDay) continue;
+          if (e2Obs.HighApplianceLoad !== -1 && load !== e2Obs.HighApplianceLoad) continue;
+          if (e2Obs.GridDraw !== -1 && gr !== e2Obs.GridDraw) continue;
+          const p = bern(0.65, sun) * bern(0.35, load) * bern(sun ? 0.85 : 0.15, sol)
+                  * bern(battCpt["" + load + sol], bat) * bern(gridCpt["" + bat + load], gr);
+          den += p;
+          if (gr === 1) nG += p;
+          if (bat === 1) nB += p;
+          if (sun === 1) nS += p;
+        }
+        document.getElementById("e2-grid").textContent = (den > 0 ? (100 * nG / den).toFixed(1) : "0.0") + "%";
+        document.getElementById("e2-batt").textContent = (den > 0 ? (100 * nB / den).toFixed(1) : "0.0") + "%";
+        document.getElementById("e2-sun").textContent = (den > 0 ? (100 * nS / den).toFixed(1) : "0.0") + "%";
+      }
+      document.querySelectorAll("#try-exp2 .seg").forEach(seg => {
+        seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          seg.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          e2Obs[seg.dataset.var] = Number(b.dataset.v);
+          updateExp2();
+        }));
+      });
+      updateExp2();
+
+      /* Figures 6 & 7: Separate clean charts with non-overlapping end-of-line labels */
+      (function () {
+        function drawCurve(svgId, cfg) {
+          const svg = document.getElementById(svgId);
+          if (!svg) return;
+          const W = 640, H = 245, p = { t: 30, r: 108, b: 38, l: 52 };
+          const pw = W - p.l - p.r, ph = H - p.t - p.b;
+          const xP = i => p.l + (i / (cfg.xs.length - 1)) * pw;
+          const yP = v => p.t + ph - ((v - cfg.yMin) / (cfg.yMax - cfg.yMin)) * ph;
+
+          let out = "";
+          let lx = p.l;
+          cfg.series.forEach(s => {
+            out += `<rect x="${lx}" y="8" width="9" height="9" rx="2" fill="${s.c}"/>`;
+            out += `<text x="${lx + 13}" y="16" font-size="10" fill="#334155">${s.lbl}</text>`;
+            lx += s.lbl.length * 5.2 + 24;
+          });
+          for (let i = 0; i <= 4; i++) {
+            const v = cfg.yMin + ((cfg.yMax - cfg.yMin) * i) / 4, y = yP(v);
+            out += `<line x1="${p.l}" y1="${y}" x2="${W - p.r}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="${i === 0 ? '' : '3,2'}"/>`;
+            out += `<text x="${p.l - 7}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#555">${v.toFixed(2)}</text>`;
+          }
+          out += `<text x="14" y="${p.t + ph / 2}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#333" transform="rotate(-90 14 ${p.t + ph / 2})">${cfg.yLbl}</text>`;
+          cfg.xs.forEach((lbl, i) => {
+            out += `<text x="${xP(i)}" y="${H - 14}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">${lbl}</text>`;
+          });
+          cfg.series.forEach(s => {
+            const path = s.v.map((v, i) => `${i === 0 ? 'M' : 'L'}${xP(i)},${yP(v)}`).join(" ");
+            out += `<path d="${path}" fill="none" stroke="${s.c}" stroke-width="${s.dash ? 2.0 : 2.3}" stroke-dasharray="${s.dash ? '6,4' : ''}"/>`;
+            if (!s.dash) {
+              s.v.forEach((v, i) => {
+                out += `<circle cx="${xP(i)}" cy="${yP(v)}" r="3.4" fill="#fff" stroke="${s.c}" stroke-width="2"/>`;
+              });
+            }
+            const lastV = s.v[s.v.length - 1];
+            const ly = yP(lastV) + (s.dy || 0);
+            out += `<text x="${W - p.r + 8}" y="${ly + 3}" font-size="9.5" font-weight="700" fill="${s.c}">${s.endLbl}</text>`;
+          });
+          svg.innerHTML = out;
+        }
+
+        drawCurve("fig6-uci-heart", {
+          xs: ["N=8", "N=16", "N=32", "N=64", "N=128", "N=200"],
+          yMin: 0.74, yMax: 0.94, yLbl: "Held-Out ROC-AUC (higher is better)",
+          series: [
+            { lbl: "MLP-Adam", c: "#dc2626", dash: false, v: [0.7922, 0.7721, 0.8191, 0.8334, 0.8295, 0.8337], endLbl: "MLP (0.834)", dy: 0 },
+            { lbl: "BN-MLE (data only)", c: "#d97706", dash: false, v: [0.8521, 0.8756, 0.8996, 0.9162, 0.9162, 0.9133], endLbl: "BN-MLE (0.913)", dy: 12 },
+            { lbl: "WSP + Data", c: "#7c3aed", dash: false, v: [0.9153, 0.9147, 0.9124, 0.9200, 0.9174, 0.9143], endLbl: "WSP+Data (0.914)", dy: 0 },
+            { lbl: "WSP-Zero (0 patients)", c: "#059669", dash: true, v: [0.9188, 0.9188, 0.9188, 0.9188, 0.9188, 0.9188], endLbl: "WSP-Zero (0.919)", dy: -9 }
+          ]
+        });
+
+        drawCurve("fig7-home16", {
+          xs: ["V=4", "V=8", "V=16", "V=32", "V=64", "V=128", "V=256"],
+          yMin: 0.56, yMax: 0.90, yLbl: "Held-Out ROC-AUC (higher is better)",
+          series: [
+            { lbl: "MLP-Adam (N=16)", c: "#f87171", dash: true, v: [0.7402, 0.7187, 0.6852, 0.6722, 0.5970, 0.6308, 0.6194], endLbl: "MLP-16 (0.619)", dy: 4 },
+            { lbl: "MLP-Adam (N=256)", c: "#dc2626", dash: false, v: [0.8178, 0.8389, 0.7274, 0.7636, 0.6782, 0.6634, 0.6705], endLbl: "MLP-256 (0.671)", dy: -2 },
+            { lbl: "BN-MLE (N=64)", c: "#d97706", dash: false, v: [0.7939, 0.8677, 0.7903, 0.8290, 0.7625, 0.7628, 0.8377], endLbl: "BN-64 (0.838)", dy: 9 },
+            { lbl: "WSP-Zero (0 data)", c: "#059669", dash: false, v: [0.8187, 0.8677, 0.7967, 0.8406, 0.7781, 0.7789, 0.8414], endLbl: "WSP-Zero (0.841)", dy: -8 }
+          ]
+        });
+
+        drawCurve("fig8-spn-uci", {
+          xs: ["N=16", "N=32", "N=64", "N=128", "N=200"],
+          yMin: 0.76, yMax: 0.92, yLbl: "Held-Out ROC-AUC (higher is better)",
+          series: [
+            { lbl: "MLP-Adam", c: "#dc2626", dash: false, v: [0.7721, 0.8191, 0.8334, 0.8295, 0.8337], endLbl: "MLP (0.834)", dy: 0 },
+            { lbl: "EM-SPN (data only)", c: "#d97706", dash: false, v: [0.8015, 0.8375, 0.8835, 0.9000, 0.8937], endLbl: "EM-SPN (0.894)", dy: 6 },
+            { lbl: "WSP-SPN (0 patients)", c: "#059669", dash: true, v: [0.9032, 0.9032, 0.9032, 0.9032, 0.9032], endLbl: "WSP-SPN (0.903)", dy: -6 }
+          ]
+        });
+
+        drawCurve("fig11-ac-missing", {
+          xs: ["0% Missing", "25% Missing", "50% Missing", "75% Missing"],
+          yMin: 0.62, yMax: 0.93, yLbl: "Held-Out ROC-AUC (higher is better)",
+          series: [
+            { lbl: "MLP (zero imp.)", c: "#f87171", dash: true, v: [0.8504, 0.7966, 0.6801, 0.6533], endLbl: "MLP-zero (0.653)", dy: 8 },
+            { lbl: "MLP (mean imp.)", c: "#dc2626", dash: false, v: [0.8504, 0.8208, 0.7752, 0.6665], endLbl: "MLP-mean (0.667)", dy: -4 },
+            { lbl: "WSP-SPN-AC (0 data)", c: "#2563eb", dash: false, v: [0.8629, 0.8424, 0.8239, 0.7419], endLbl: "SPN-AC (0.742)", dy: 6 },
+            { lbl: "WSP-BN-AC (0 data)", c: "#059669", dash: false, v: [0.9026, 0.8726, 0.8425, 0.7508], endLbl: "BN-AC (0.751)", dy: -8 }
+          ]
+        });
+      })();
+      /* Live visitor counter */
+      (function () {
+        const el = document.getElementById("view-count");
+        const wrap = document.getElementById("view-wrap");
+        if (!el || !wrap) return;
+        fetch("/api/views?hit=1")
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            if (d && typeof d.views === "number") {
+              el.textContent = d.views.toLocaleString();
+              wrap.style.display = "inline";
+            }
+          })
+          .catch(() => {});
+      })();
+    })();
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed03b8a7bacb47048655d07dd6120adc"}'></script>
+</body>
+</html>
